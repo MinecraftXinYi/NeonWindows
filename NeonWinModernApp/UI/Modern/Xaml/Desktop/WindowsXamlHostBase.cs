@@ -102,7 +102,7 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
     protected void AsyncXamlSourceSize()
     {
         XamlSourceWin32Window?.SetRectangle(new(default, new(Width, Height)));
-        XamlSourceWin32Window?.SetZOrder(new Win32Window());
+        XamlSourceWin32Window?.SetZOrder(default(Win32Window));
     }
 
     /// <summary>
@@ -117,7 +117,7 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
     }
 
     /// <summary>
-    ///  Win32 window associated with this UWP XAML island instance.
+    ///  Win32 window associated with this UWP XAML Island instance
     /// </summary>
     protected IWin32Window? XamlSourceWin32Window { get; private set; }
 
