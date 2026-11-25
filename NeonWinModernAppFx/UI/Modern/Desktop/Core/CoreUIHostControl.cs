@@ -1,13 +1,21 @@
 ﻿using NeonWindows.ABI.UI.Windowing;
 using NeonWindows.UI.Scaling;
-using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
+using Windows.System;
 
 namespace NeonWindows.UI.Modern.Desktop.Core;
 
+/// <summary>
+/// CoreUIHostControl hosts WinRT GUI content inside Windows Forms.
+/// </summary>
 public abstract class CoreUIHostControl : ContainerControl
 {
+    /// <summary>
+    /// Gets the DispatcherQueue for the control.
+    /// </summary>
+    public abstract DispatcherQueue DispatcherQueue { get; }
+
     protected override void CreateHandle()
     {
         WinFormsDpiAwareness.AdjustControlDpiAwarenessForCurrentThread(this);
@@ -24,21 +32,19 @@ public abstract class CoreUIHostControl : ContainerControl
         }
     }
 
-    [Browsable(false)]
-    [EditorBrowsable(EditorBrowsableState.Never)]
     protected override void OnPaint(PaintEventArgs e)
     {
         if (ComponentHelper.IsDesigntime)
         {
-            PaintOnDesignMode(e);
+            PaintInDesignMode(e);
             return;
         }
         base.OnPaint(e);
     }
 
-    protected virtual void PaintOnDesignMode(PaintEventArgs e) { }
+    protected virtual void PaintInDesignMode(PaintEventArgs e) { }
 
-    protected void DefaultPaintOnDesignMode(PaintEventArgs e, Brush rectBrush, Brush textBrush, string text)
+    protected void DefaultPaintInDesignMode(PaintEventArgs e, Brush rectBrush, Brush textBrush, string text)
     {
         // Rectangle
         e.Graphics.FillRectangle(rectBrush, ClientRectangle);
@@ -52,12 +58,6 @@ public abstract class CoreUIHostControl : ContainerControl
         e.Graphics.DrawString(text, SystemFonts.DefaultFont, textBrush, ClientRectangle, stringFormat);
     }
 
-    /// <summary>
-    /// Prevent control from painting the background
-    /// </summary>
-    /// <param name="pevent">PaintEventArgs</param>
-    [Browsable(false)]
-    [EditorBrowsable(EditorBrowsableState.Never)]
     protected override void OnPaintBackground(PaintEventArgs pevent)
     {
         // Do not draw the background

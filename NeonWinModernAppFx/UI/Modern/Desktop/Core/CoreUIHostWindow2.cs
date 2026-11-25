@@ -1,6 +1,7 @@
 ﻿using NeonWindows.ABI.UI.Messaging;
 using NeonWindows.UI.Messaging;
 using NeonWindows.UI.Modern.Core;
+using NeonWindows.UI.Scaling;
 using NeonWindows.UI.Windowing;
 using System;
 using System.Windows.Forms;
@@ -10,8 +11,14 @@ using Windows.UI.Core;
 
 namespace NeonWindows.UI.Modern.Desktop.Core;
 
+/// <summary>
+/// CoreUIHostWindow2 hosts WinRT CoreWindow content inside Win32 windows.
+/// </summary>
 public abstract class CoreUIHostWindow2 : CoreUIHostWindow
 {
+    /// <summary>
+    /// CoreWindow instance
+    /// </summary>
     public abstract CoreWindow CoreWindow { get; }
 
     public abstract CoreApplicationView CoreApplicationView { get; }
@@ -20,6 +27,10 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
 
     public override DispatcherQueue DispatcherQueue => CoreWindow.DispatcherQueue;
 
+    /// <summary>
+    /// Gets the <see cref="CoreUIHostWindow2"/> instance for the currently active thread.
+    /// </summary>
+    /// <returns>The <see cref="CoreUIHostWindow2"/> for the currently active thread, or null if no such CoreUIHostWindow2 exists.</returns>
     public static CoreUIHostWindow2? GetForCurrentThread() => _current;
 
     [ThreadStatic]
@@ -28,6 +39,12 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
     public CoreUIHostWindow2()
     {
         if (_current is not null) throw new NotSupportedException();
+    }
+
+    protected override void CreateHandle()
+    {
+        ModernDpiAwareness.SetThreadPerMonitorDpiAware(out _);
+        base.CreateHandle();
     }
 
     protected override void OnActivated(EventArgs e)
@@ -61,6 +78,10 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
         if (CoreWindow is not null) CoreUITextInputPatch.FixTextInputBehavioursForCoreWindow(CoreWindow);
     }
 
+    /// <summary>
+    /// Sets up the Win32 window object associated with this CoreWindow instance.
+    /// </summary>
+    /// <returns>If the function succeeds, the return value is <see cref="true"/>.</returns>
     protected bool InitializeWin32CoreWindow()
     {
         if (CoreWindow is null) return false;
@@ -68,8 +89,15 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
         return true;
     }
 
+    /// <summary>
+    /// Win32 window associated with this CoreWindow instance
+    /// </summary>
     protected IWin32Window? Win32CoreWindow { get; private set; }
 
+    /// <summary>
+    /// Attaches CoreWindow to the host window.
+    /// </summary>
+    /// <param name="initialize">To determine if this window is initializing.</param>
     protected void SetCoreWindowParent(bool initialize = false)
     {
         if (Win32CoreWindow is null) return;
@@ -77,17 +105,33 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
         if (!Win32CoreWindow.IsParent(this)) Win32CoreWindow.SetParent(this);
     }
 
+    /// <summary>
+    /// Sets CoreWindow size using dimensions of the host window.
+    /// </summary>
     protected virtual void AsyncCoreWindowSize() { }
 
+    /// <summary>
+    /// Activates or deactivates the CoreWindow.
+    /// </summary>
+    /// <param name="activate">Activates or deactivates</param>
     protected void SetCoreWindowActivation(bool activate = true)
         => Win32CoreWindow?.SendMessage(Messages.WM_ACTIVATE, activate ? Messages.WA_CLICKACTIVE : Messages.WA_INACTIVE, default);
 
+    /// <summary>
+    /// Makes the CoreWindow visible.
+    /// </summary>
     protected void SetCoreWindowVisible()
         => Win32CoreWindow?.ShowAsync(false);
 
+    /// <summary>
+    /// Sets CoreWindow title using the text of the host window.
+    /// </summary>
     protected void AsyncCoreWindowTitle()
         => Win32CoreWindow?.SetTitle(Text);
 
+    /// <summary>
+    /// Fixes the <see cref="CoreWindow.Visible"/> property.
+    /// </summary>
     protected void AsyncCoreWindowVisibleProperty()
         => Win32CoreWindow?.SendMessage(Messages.WM_ICONERASEBKGND, default, Convert.ToByte(Visible && WindowState != FormWindowState.Minimized));
 }

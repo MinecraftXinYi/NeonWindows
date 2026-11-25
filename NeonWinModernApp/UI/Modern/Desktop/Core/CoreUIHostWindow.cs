@@ -8,10 +8,19 @@ using Windows.UI.Core;
 
 namespace NeonWindows.UI.Modern.Desktop.Core;
 
+/// <summary>
+/// CoreUIHostWindow hosts WinRT GUI content inside Win32 windows.
+/// </summary>
 public abstract class CoreUIHostWindow : Form
 {
+    /// <summary>
+    /// Gets the event dispatcher for the window.
+    /// </summary>
     public abstract CoreDispatcher Dispatcher { get; }
 
+    /// <summary>
+    /// Gets the DispatcherQueue for the window.
+    /// </summary>
     public abstract DispatcherQueue DispatcherQueue { get; }
 
     public CoreUIHostWindow()
@@ -23,7 +32,6 @@ public abstract class CoreUIHostWindow : Form
 
     protected override void CreateHandle()
     {
-        ModernDpiAwareness.SetThreadPerMonitorDpiAware(out _);
         WinFormsDpiAwareness.AdjustControlDpiAwarenessForCurrentThread(this);
         base.CreateHandle();
     }
@@ -49,6 +57,7 @@ public abstract class CoreUIHostWindow : Form
 
     protected override void OnPaintBackground(PaintEventArgs e)
     {
+        // Do not draw the background.
         return;
     }
 }

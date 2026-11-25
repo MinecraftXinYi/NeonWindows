@@ -6,9 +6,9 @@ using NeonWindows.UI.Modern.Desktop.Core;
 using NeonWindows.UI.Modern.Xaml.Hosting;
 using NeonWindows.UI.Windowing;
 using System;
-using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
+using Windows.System;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Hosting;
@@ -17,65 +17,45 @@ using Windows.UI.Xaml.Input;
 namespace NeonWindows.UI.Modern.Xaml.Desktop;
 
 /// <summary>
-/// WindowsXamlHostBase hosts UWP XAML content inside Windows Forms
+/// WindowsXamlHostBase hosts UWP XAML content inside Windows Forms.
 /// </summary>
 public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
 {
+    public override DispatcherQueue DispatcherQueue { get; } = null!;
+
     /// <summary>
     /// DesktopWindowXamlSource instance
     /// </summary>
     private readonly DesktopWindowXamlSource windowXamlSource = null!;
 
-    /// <summary>
-    /// Last Focus Request GUID to uniquely identify Focus operations, primarily used with error callbacks
-    /// </summary>
-    private Guid lastFocusRequest = Guid.Empty;
-
     protected bool shouldActivateCoreWindow = false;
 
-    private bool forceFocusNavigation = false;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="WindowsXamlHostBase"/> class.
-    /// </summary>
     public WindowsXamlHostBase()
     {
-        // Return immediately if control is instantiated by the Visual Studio Designer
         if (ComponentHelper.IsDesigntime) return;
-
         InitializeControlStyles();
-
         // Must be a container control with TabStop == false to allow nested UWP XAML Focus
         // BUGBUG: Uncomment when nested Focus is available
         // TabStop = false;
-
-        // Create DesktopWindowXamlSource, host for UWP XAML content
         windowXamlSource = new();
-
-        // Hook up method for DesktopWindowXamlSource Focus handling
         windowXamlSource.TakeFocusRequested += OnTakeFocusRequested;
+        DispatcherQueue = DispatcherQueue.GetForCurrentThread();
     }
 
     /// <summary>
-    /// Gets or sets XAML content for XamlContentHost
+    /// Gets or sets XAML content for XamlContentHost.
     /// </summary>
-    [Browsable(false)]
-    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     protected UIElement ContentInternal
     {
         get => _contentInternal;
         set
         {
+            if (value == ContentInternal) return;
+            _contentInternal = value;
             if (!ComponentHelper.IsDesigntime)
             {
-                if (value == ContentInternal) return;
-                _contentInternal = value;
                 windowXamlSource.Content = value;
                 PerformLayout();
-            }
-            else
-            {
-                _contentInternal = value;
             }
         }
     }
@@ -104,10 +84,11 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
     {
         if (!ComponentHelper.IsDesigntime)
         {
+            // Attach Xaml Source Window to the host window and set up the win32 window object.
             windowXamlSource.AttachToWindow(Handle);
             InitializeXamlSourceWin32Window();
             AsyncXamlSourceSize();
-            // Set window style required by container control to support Focus
+            // Set window style required by container control to support Focus.
             XamlSourceWin32Window?.SetLong(WINDOW_LONG_PTR_INDEX.GWL_EXSTYLE, (int)WINDOW_EX_STYLE.WS_EX_CONTROLPARENT);
             if (ContentInternal is not null) windowXamlSource.Content = ContentInternal;
         }
@@ -115,7 +96,7 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
     }
 
     /// <summary>
-    /// Sets XAML window size using dimensions of the host control
+    /// Sets XAML window size using dimensions of the host control.
     /// </summary>
     protected void AsyncXamlSourceSize()
     {
@@ -124,9 +105,9 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
     }
 
     /// <summary>
-    /// 设置 DesktopWindowXamlSource 的内部 Win32 窗口对象。
+    /// Sets up the Win32 window object associated with this UWP XAML Island instance.
     /// </summary>
-    /// <returns>操作成功则返回 <see cref="true"/> 。</returns>
+    /// <returns>If the function succeeds, the return value is <see cref="true"/>.</returns>
     protected bool InitializeXamlSourceWin32Window()
     {
         if (windowXamlSource is null) return false;
@@ -135,7 +116,7 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
     }
 
     /// <summary>
-    ///  Win32 window associated with this UWP XAML island instance
+    ///  Win32 window associated with this UWP XAML island instance.
     /// </summary>
     protected IWin32Window? XamlSourceWin32Window { get; private set; }
 
@@ -179,7 +160,8 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
             // WM_SETFOCUS should not be handled directly. MS Internal: DesktopWindowXamlSource.NavigateFocus
             // non-directional Focus not moving Focus, not responding to keyboard input.
             case (int)Messages.WM_SETFOCUS:
-                // BUGBUG: Work-around internal aggressive FAILFAST bug.  Remove this when #19043466 or nested element support is fixed.
+                // BUGBUG: Work-around internal aggressive FAILFAST bug.
+                // Remove this when #19043466 or nested element support is fixed.
                 // Temporarily drop some WM_SETFOCUS messages to prevent calling Focus on Focused element.  An
                 // unnecessary Focus operation may trigger a FAILFAST inside UWP XAML's DesktopWindowXamlSource.
                 if (m.WParam != m.HWnd) return;
@@ -232,12 +214,8 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
             lastFocusRequest = request.CorrelationId;
             return windowXamlSource.NavigateFocus(request).WasFocusMoved;
         }
-        else
-        {
-            // Call FocusManager.TryMoveFocus Next or Previous and return
-            FocusNavigationDirection navigationDirection = forward ? FocusNavigationDirection.Next : FocusNavigationDirection.Previous;
-            return FocusManager.TryMoveFocus(navigationDirection);
-        }
+        // Call FocusManager.TryMoveFocus Next or Previous and return
+        else return FocusManager.TryMoveFocus(forward ? FocusNavigationDirection.Next : FocusNavigationDirection.Previous);
     }
 
     /// <summary>
@@ -276,12 +254,15 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
     }
 
     /// <summary>
-    /// Draw a placeholder Rectangle with 'UWP XAML Content' in Design mode
+    /// Last Focus Request GUID to uniquely identify Focus operations, primarily used with error callbacks
     /// </summary>
-    /// <param name="e">PaintEventArgs</param>
-    protected override void PaintOnDesignMode(PaintEventArgs e)
-        // Show 'UWP XAML Content' with a gray Rectangle placeholder when running in the Designer
-        => DefaultPaintOnDesignMode(e, new SolidBrush(Color.DarkGray), Brushes.White, "UWP XAML Content");
+    private Guid lastFocusRequest = Guid.Empty;
+
+    private bool forceFocusNavigation = false;
+
+    protected override void PaintInDesignMode(PaintEventArgs e)
+        // Show 'UWP XAML Content' with a LightBlue Rectangle placeholder when running in Design mode
+        => DefaultPaintInDesignMode(e, Brushes.LightBlue, Brushes.White, "UWP XAML Content");
 
     /// <summary>
     /// Override that disposes the current instance when the parent handle has been destroyed

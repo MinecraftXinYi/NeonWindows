@@ -11,13 +11,13 @@ namespace NeonWindows.UI.Composition.Desktop;
 
 public class CompositionWindow : CoreUIHostWindow
 {
-    public override CoreDispatcher Dispatcher { get; }
+    public override CoreDispatcher Dispatcher { get; } = null!;
 
     public override DispatcherQueue DispatcherQueue { get; }
 
     public Compositor Compositor { get; }
 
-    public Visual Root
+    public Visual VisualRoot
     {
         get => compositionTarget.Root;
         set => compositionTarget.Root = value;
@@ -35,10 +35,8 @@ public class CompositionWindow : CoreUIHostWindow
         catch (Exception)
         {
             DispatcherQueue = DispatcherQueue.GetForCurrentThread() ?? DispatcherQueueFactory.CreateDispatcherQueueForCurrentThread(out _);
-            Dispatcher = null!;
         }
         Compositor = new();
         compositionTarget = Compositor.CreateDesktopWindowTarget(Handle, true);
-        Root = Compositor.CreateContainerVisual();
     }
 }

@@ -5,12 +5,12 @@ using Windows.UI.Xaml;
 namespace NeonWindows.UI.Modern.Xaml.Desktop;
 
 /// <summary>
-/// A sample Windows Forms control that hosts XAML content
+/// A simple Windows Forms control that hosts UWP XAML content.
 /// </summary>
 public class WindowsXamlHost : WindowsXamlHostBase
 {
     /// <summary>
-    /// Gets or sets a value indicating whether the control dynamically sizes to its content
+    /// Gets or sets a value indicating whether the control dynamically sizes to its content.
     /// </summary>
     [ReadOnly(false)]
     [Browsable(true)]
@@ -39,7 +39,7 @@ public class WindowsXamlHost : WindowsXamlHostBase
     }
 
     /// <summary>
-    /// Gets or sets XAML content for XamlContentHost
+    /// Gets or sets XAML content for XamlContentHost.
     /// </summary>
     /// <value>The <see cref="UIElement"/>.</value>
     [Browsable(false)]

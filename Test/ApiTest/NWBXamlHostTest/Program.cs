@@ -11,17 +11,12 @@ App app = new();
 Thread thread = STAThreadingModel.CreateSTAThread(() =>
 {
     WindowsXamlManager xamlManager = WindowsXamlManager.InitializeForCurrentThread();
-    XamlHostForm form = new()
-    {
-        Content = new MainPage()
-    };
     MinXamlWindow minXamlWindow = new(new MainPage())
     {
         Text = "Min Xaml",
         Size = new(150, 150)
     };
-    minXamlWindow.Show();
-    System.Windows.Forms.Application.Run(form);
+    System.Windows.Forms.Application.Run(minXamlWindow);
 });
 thread.Start();
 thread.Join();
