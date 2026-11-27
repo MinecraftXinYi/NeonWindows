@@ -12,9 +12,7 @@ public class WindowsXamlHost : WindowsXamlHostBase
     /// <summary>
     /// Gets or sets a value indicating whether the control dynamically sizes to its content.
     /// </summary>
-    [ReadOnly(false)]
     [Browsable(true)]
-    [DefaultValue(false)]
     [Category("Layout")]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
     public override bool AutoSize
@@ -24,11 +22,8 @@ public class WindowsXamlHost : WindowsXamlHostBase
     }
 
     /// <summary>
-    /// Gets or sets the automatic size mode.
+    /// Gets or sets the automatic size mode, a value indicating how the control dynamically sizes to its content.
     /// </summary>
-    /// <value>The automatic size mode.</value>
-    /// <remarks>A value indicating if the control dynamically sizes to its content.</remarks>
-    [ReadOnly(false)]
     [Browsable(true)]
     [Category("Layout")]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
@@ -41,7 +36,6 @@ public class WindowsXamlHost : WindowsXamlHostBase
     /// <summary>
     /// Gets or sets XAML content for XamlContentHost.
     /// </summary>
-    /// <value>The <see cref="UIElement"/>.</value>
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public UIElement Content

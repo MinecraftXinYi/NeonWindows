@@ -17,7 +17,7 @@ namespace NeonWindows.UI.Modern.Desktop.Core;
 public abstract class CoreUIHostWindow2 : CoreUIHostWindow
 {
     /// <summary>
-    /// CoreWindow instance
+    /// The CoreWindow instance associated with this host window
     /// </summary>
     public abstract CoreWindow CoreWindow { get; }
 

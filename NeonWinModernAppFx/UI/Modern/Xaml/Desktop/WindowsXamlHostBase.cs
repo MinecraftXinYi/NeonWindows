@@ -24,7 +24,7 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
     public override DispatcherQueue DispatcherQueue { get; } = null!;
 
     /// <summary>
-    /// DesktopWindowXamlSource instance
+    /// The DesktopWindowXamlSource instance associated with this host control
     /// </summary>
     private readonly DesktopWindowXamlSource windowXamlSource = null!;
 
