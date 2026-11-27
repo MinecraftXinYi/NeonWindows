@@ -27,7 +27,7 @@ public class DesktopXamlWindow : CoreUIHostWindow2
 
     public override CoreApplicationView CoreApplicationView { get; }
 
-    public static DesktopXamlWindow? Current => _current as DesktopXamlWindow;
+    public static DesktopXamlWindow? Current => CurrentWindowInstance as DesktopXamlWindow;
 
     public static Task<DesktopXamlWindow> CreateOnNewThread()
     {
@@ -53,7 +53,7 @@ public class DesktopXamlWindow : CoreUIHostWindow2
         CoreApplicationView = CoreApplication2.CreateNonImmersiveView();
         SetXamlHostControl();
         AsyncCoreWindowTitle();
-        _current = this;
+        SetCurrentInstance();
     }
 
     protected void SetXamlHostControl()

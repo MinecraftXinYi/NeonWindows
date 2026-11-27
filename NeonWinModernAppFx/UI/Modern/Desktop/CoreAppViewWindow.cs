@@ -17,7 +17,7 @@ public class CoreAppViewWindow : CoreUIHostWindow2
 
     public override CoreApplicationView CoreApplicationView { get; }
 
-    public static CoreAppViewWindow? Current => _current as CoreAppViewWindow;
+    public static CoreAppViewWindow? Current => CurrentWindowInstance as CoreAppViewWindow;
 
     public static Task<CoreAppViewWindow> CreateOnNewThread(IFrameworkViewSource frameworkViewSource)
     {
@@ -65,7 +65,7 @@ public class CoreAppViewWindow : CoreUIHostWindow2
         AsyncCoreWindowSize();
         CoreApplicationView = CoreApplication2.CreateNonImmersiveView();
         AsyncCoreWindowTitle();
-        _current = this;
+        SetCurrentInstance();
     }
 
     protected override void OnActivated(EventArgs e)
@@ -79,7 +79,4 @@ public class CoreAppViewWindow : CoreUIHostWindow2
         SetCoreWindowParent();
         base.OnResizeBegin(e);
     }
-
-    protected override void AsyncCoreWindowSize()
-        => Win32CoreWindow?.SetRectangle(new(default, ClientSize));
 }

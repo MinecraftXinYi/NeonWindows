@@ -30,11 +30,16 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
     /// <summary>
     /// Gets the <see cref="CoreUIHostWindow2"/> instance for the currently active thread.
     /// </summary>
-    /// <returns>The <see cref="CoreUIHostWindow2"/> for the currently active thread, or null if no such CoreUIHostWindow2 exists.</returns>
-    public static CoreUIHostWindow2? GetForCurrentThread() => _current;
+    protected internal static CoreUIHostWindow2? CurrentWindowInstance => _current;
+
+    /// <summary>
+    /// Sets up the window instance for the currently active thread.
+    /// </summary>
+    protected void SetCurrentInstance()
+        => _current = this;
 
     [ThreadStatic]
-    protected static CoreUIHostWindow2? _current;
+    private static CoreUIHostWindow2? _current;
 
     public CoreUIHostWindow2()
     {
@@ -108,7 +113,8 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
     /// <summary>
     /// Sets CoreWindow size using dimensions of the host window.
     /// </summary>
-    protected virtual void AsyncCoreWindowSize() { }
+    protected virtual void AsyncCoreWindowSize()
+        => Win32CoreWindow?.SetRectangle(new(default, ClientSize));
 
     /// <summary>
     /// Activates or deactivates the CoreWindow.
