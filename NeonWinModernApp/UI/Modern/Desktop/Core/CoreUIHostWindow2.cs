@@ -78,7 +78,10 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
         base.OnTextChanged(e);
     }
 
-    protected virtual void InitializeCoreUIInputFramework()
+    /// <summary>
+    /// Initializes the input framework of WinRT CoreWindow.
+    /// </summary>
+    protected virtual void InitializeInputFramework()
     {
         if (CoreWindow is not null) CoreUITextInputPatch.FixTextInputBehavioursForCoreWindow(CoreWindow);
     }
