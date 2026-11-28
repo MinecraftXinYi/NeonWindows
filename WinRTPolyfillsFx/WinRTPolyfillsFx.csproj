@@ -8,7 +8,7 @@
 		<AssemblyTitle>WinRT Api Polyfills for Old .NET Platforms</AssemblyTitle>
 	</PropertyGroup>
 	<PropertyGroup>
-		<VersionPrefix>0.3.2</VersionPrefix>
+		<VersionPrefix>0.3.3</VersionPrefix>
 		<VersionSuffix></VersionSuffix>
 	</PropertyGroup>
 	<ItemGroup>
