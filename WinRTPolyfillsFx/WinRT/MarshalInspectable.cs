@@ -9,10 +9,5 @@ public unsafe static class MarshalInspectable<T>
         => Marshal.GetComInterfaceForObject<T, IInspectable>(o);
 
     public static void CopyManaged(T o, nint dest)
-    {
-        nint ptr;
-        if (o == null) ptr = default;
-        else ptr = Marshal.GetComInterfaceForObject<T, IInspectable>(o);
-        *(nint*)dest = ptr;
-    }
+        => *(nint*)dest = o is null ? default : Marshal.GetComInterfaceForObject<T, IInspectable>(o);
 }
