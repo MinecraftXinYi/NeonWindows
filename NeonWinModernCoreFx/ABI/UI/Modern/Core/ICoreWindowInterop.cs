@@ -21,5 +21,5 @@ public interface ICoreWindowInterop
     /// 设置是否已处理到 <see cref="CoreWindow"/> 的消息。
     /// </summary>
     /// <param name="messageHandled">标志该消息是否已被处理。</param>
-    void SetMessageHandled([MarshalAs(UnmanagedType.Bool)] bool messageHandled);
+    void SetMessageHandled([MarshalAs(UnmanagedType.U1)] bool messageHandled);
 }

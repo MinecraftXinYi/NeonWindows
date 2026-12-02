@@ -8,10 +8,10 @@ public static class XamlSourceTransparency
 {
     public static bool IsBackgroundTransparent(this Window window)
     {
-        Marshal.ThrowExceptionForHR(((IWindowPrivate)(object)window).GetTransparentBackground(out bool enabled));
+        Marshal.ThrowExceptionForHR(((IWindowPrivate)(object)window).Get_IsBackgroundTransparent(out bool enabled));
         return enabled;
     }
 
     public static void SetBackgroundTransparent(this Window window, bool enabled)
-        => Marshal.ThrowExceptionForHR(((IWindowPrivate)(object)window).SetTransparentBackground(enabled));
+        => Marshal.ThrowExceptionForHR(((IWindowPrivate)(object)window).Set_IsBackgroundTransparent(enabled));
 }

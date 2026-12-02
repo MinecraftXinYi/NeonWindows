@@ -43,7 +43,7 @@ public static class CoreWindowFactory
 
     internal static CoreWindow CreateCoreWindowInternal(WINDOW_TYPE type, string title, RectInt32 rect, nint hOwnerWindow)
     {
-        Marshal.ThrowExceptionForHR(CoreUICoreWindowApi.PrivateCreateCoreWindow(type, title, rect.X, rect.Y, (uint)rect.Width, (uint)rect.Height,
+        Marshal.ThrowExceptionForHR(CoreUICoreWindowApi.PrivateCreateCoreWindow_TH1(type, title, rect.X, rect.Y, (uint)rect.Width, (uint)rect.Height,
             0, hOwnerWindow, typeof(ICoreWindow).GUID, out nint pCoreWindow));
         return (CoreWindow)Marshal.GetObjectForIUnknown(pCoreWindow);
     }

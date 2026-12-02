@@ -6,7 +6,8 @@ namespace NeonWindows.ABI.UI.Composition;
 public struct AccentPolicy
 {
     public AccentState AccentState;
-    public uint AccentFlags;
-    public uint GradientColor;
+
+    public uint AccentFlags, GradientColor;
+
     public int AnimationId;
 }

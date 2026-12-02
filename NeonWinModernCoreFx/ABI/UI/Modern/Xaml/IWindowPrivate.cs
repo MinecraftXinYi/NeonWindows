@@ -9,10 +9,10 @@ namespace NeonWindows.ABI.UI.Modern.Xaml;
 public interface IWindowPrivate
 {
     [PreserveSig]
-    int GetTransparentBackground([MarshalAs(UnmanagedType.Bool)] out bool isTransparentBackground);
+    int Get_IsBackgroundTransparent([MarshalAs(UnmanagedType.U1)] out bool value);
 
     [PreserveSig]
-    int SetTransparentBackground([MarshalAs(UnmanagedType.Bool)] bool isTransparentBackground);
+    int Set_IsBackgroundTransparent([MarshalAs(UnmanagedType.U1)] bool value);
 
     [PreserveSig]
     int Show();
@@ -27,5 +27,11 @@ public interface IWindowPrivate
     int SetAtlasSizeHint(uint width, uint height);
 
     [PreserveSig]
-    int ReleaseGraphicsDeviceOnSuspend([MarshalAs(UnmanagedType.Bool)] bool enable);
+    int ReleaseGraphicsDeviceOnSuspend([MarshalAs(UnmanagedType.U1)] bool enable);
+
+    [PreserveSig]
+    int SetAtlasRequestCallback(nint callback);
+
+    [PreserveSig]
+    int SetSynchronizationInfo(ulong hDCompSyncObject, ulong hCommitResizeWindow);
 }
