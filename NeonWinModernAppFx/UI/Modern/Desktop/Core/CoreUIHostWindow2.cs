@@ -21,6 +21,9 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
     /// </summary>
     public abstract CoreWindow CoreWindow { get; }
 
+    /// <summary>
+    /// The CoreApplicationView instance associated with this host window
+    /// </summary>
     public abstract CoreApplicationView CoreApplicationView { get; }
 
     public override CoreDispatcher Dispatcher => CoreWindow.Dispatcher;
@@ -30,13 +33,18 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
     /// <summary>
     /// Gets the <see cref="CoreUIHostWindow2"/> instance for the currently active thread.
     /// </summary>
+    /// <returns>The <see cref="CoreUIHostWindow2"/> for the currently active thread, or null if no such <see cref="CoreUIHostWindow2"/> exists.</returns>
+    public static CoreUIHostWindow2? GetForCurrentThread() => CurrentWindowInstance;
+
+    /// <summary>
+    /// The <see cref="CoreUIHostWindow2"/> instance for the currently active thread
+    /// </summary>
     protected internal static CoreUIHostWindow2? CurrentWindowInstance => _current;
 
     /// <summary>
-    /// Sets up the window instance for the currently active thread.
+    /// Sets up the <see cref="CoreUIHostWindow2"/> instance for the currently active thread.
     /// </summary>
-    protected void SetCurrentInstance()
-        => _current = this;
+    protected void SetAsCurrentWindowInstance() => _current = this;
 
     [ThreadStatic]
     private static CoreUIHostWindow2? _current;

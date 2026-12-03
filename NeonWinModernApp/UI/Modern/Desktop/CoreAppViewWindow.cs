@@ -2,7 +2,6 @@
 using NeonWindows.ApplicationModel.Modern.Core;
 using NeonWindows.UI.Modern.Core;
 using NeonWindows.UI.Modern.Desktop.Core;
-using NeonWindows.UI.Windowing;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -17,7 +16,11 @@ public class CoreAppViewWindow : CoreUIHostWindow2
 
     public override CoreApplicationView CoreApplicationView { get; }
 
-    public static CoreAppViewWindow? Current => CurrentWindowInstance as CoreAppViewWindow;
+    /// <summary>
+    /// Gets the <see cref="CoreAppViewWindow"/> instance for the currently active thread.
+    /// </summary>
+    /// <returns>The <see cref="CoreAppViewWindow"/> for the currently active thread, or null if no such <see cref="CoreAppViewWindow"/> exists.</returns>
+    public new static CoreAppViewWindow? GetForCurrentThread() => CurrentWindowInstance as CoreAppViewWindow;
 
     public static Task<CoreAppViewWindow> CreateOnNewThread(IFrameworkViewSource frameworkViewSource)
     {
@@ -65,7 +68,7 @@ public class CoreAppViewWindow : CoreUIHostWindow2
         AsyncCoreWindowSize();
         CoreApplicationView = CoreApplication2.CreateNonImmersiveView();
         AsyncCoreWindowTitle();
-        SetCurrentInstance();
+        SetAsCurrentWindowInstance();
     }
 
     protected override void OnActivated(EventArgs e)

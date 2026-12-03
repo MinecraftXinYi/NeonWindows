@@ -17,6 +17,9 @@ public class DesktopXamlWindow : CoreUIHostWindow2
 {
     protected readonly WindowsXamlHost windowsXamlHost;
 
+    /// <summary>
+    /// Gets or sets XAML content for this window.
+    /// </summary>
     public UIElement Content
     {
         get => windowsXamlHost.Content;
@@ -27,7 +30,11 @@ public class DesktopXamlWindow : CoreUIHostWindow2
 
     public override CoreApplicationView CoreApplicationView { get; }
 
-    public static DesktopXamlWindow? Current => CurrentWindowInstance as DesktopXamlWindow;
+    /// <summary>
+    /// Gets the <see cref="DesktopXamlWindow"/> instance for the currently active thread.
+    /// </summary>
+    /// <returns>The <see cref="DesktopXamlWindow"/> for the currently active thread, or null if no such <see cref="DesktopXamlWindow"/> exists.</returns>
+    public new static DesktopXamlWindow? GetForCurrentThread() => CurrentWindowInstance as DesktopXamlWindow;
 
     public static Task<DesktopXamlWindow> CreateOnNewThread()
     {
@@ -53,7 +60,7 @@ public class DesktopXamlWindow : CoreUIHostWindow2
         CoreApplicationView = CoreApplication2.CreateNonImmersiveView();
         SetXamlHostControl();
         AsyncCoreWindowTitle();
-        SetCurrentInstance();
+        SetAsCurrentWindowInstance();
     }
 
     protected void SetXamlHostControl()

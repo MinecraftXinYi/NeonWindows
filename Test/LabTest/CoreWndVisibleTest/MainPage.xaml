@@ -9,6 +9,6 @@
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 
     <Grid>
-
+        <Button Content="Consolidate" Click="Button1_Click" />
     </Grid>
 </Page>
