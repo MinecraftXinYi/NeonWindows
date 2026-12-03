@@ -48,11 +48,14 @@ public abstract class CoreUIHostWindow : Form
 
     protected override void OnHandleCreated(EventArgs e)
     {
-        SetHostWindowCompositionAttribute();
+        SetHostWindowCompositionAttributes();
         base.OnHandleCreated(e);
     }
 
-    protected virtual void SetHostWindowCompositionAttribute()
+    /// <summary>
+    /// Sets up composition attributes for the host window.
+    /// </summary>
+    protected virtual void SetHostWindowCompositionAttributes()
         => BackdropComposition.EnableHostBackdropBrush(Handle);
 
     protected override void OnPaintBackground(PaintEventArgs e)

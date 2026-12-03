@@ -18,6 +18,7 @@ namespace NeonWinModernAppSample
 
         private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
         {
+            _ = Window.Current.CoreWindow;
             string? tag = args.SelectedItemContainer.Tag?.ToString();
             if ((!string.IsNullOrEmpty(tag)) && App.AppPages.TryGetValue(tag, out Type? targetPageType))
             {
