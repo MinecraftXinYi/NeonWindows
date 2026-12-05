@@ -87,7 +87,7 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
     }
 
     /// <summary>
-    /// Initializes the input framework of WinRT CoreWindow.
+    /// Initializes the user input framework for the CoreWindow.
     /// </summary>
     protected virtual void InitializeInputFramework()
     {
