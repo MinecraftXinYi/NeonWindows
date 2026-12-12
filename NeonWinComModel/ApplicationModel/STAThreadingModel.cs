@@ -10,10 +10,14 @@ public static class STAThreadingModel
     /// <summary>
     /// 检索当前线程是否为 STA 模型线程。
     /// </summary>
-    public static bool IsSTAThread
-    {
-        get => Thread.CurrentThread.GetApartmentState() == ApartmentState.STA;
-    }
+    public static bool IsCurrentThreadSTAThread => Thread.CurrentThread.GetApartmentState() == ApartmentState.STA;
+
+    /// <summary>
+    /// 检索指定线程是否为 STA 模型线程。
+    /// </summary>
+    /// <param name="thread">要检索模型的线程。</param>
+    /// <returns>指示该线程是否为 STA 模型线程。</returns>
+    public static bool IsSTAThread(Thread thread) => thread.GetApartmentState() == ApartmentState.STA;
 
     /// <summary>
     /// 新建一个 STA 模型线程。

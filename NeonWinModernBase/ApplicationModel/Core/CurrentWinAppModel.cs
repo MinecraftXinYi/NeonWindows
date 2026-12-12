@@ -2,12 +2,12 @@
 using NeonWindows.ABI.System;
 using System;
 
-namespace NeonWindows.ApplicationModel;
+namespace NeonWindows.ApplicationModel.Core;
 
 /// <summary>
-/// 用于检索与 Windows 应用模型相关联的信息。
+/// 检索与当前运行的 Windows 应用模型相关联的信息。
 /// </summary>
-public unsafe static class Win32AppModel
+public unsafe static class CurrentWinAppModel
 {
     /// <summary>
     /// 指示当前应用是否正以 AppX 形式运行。

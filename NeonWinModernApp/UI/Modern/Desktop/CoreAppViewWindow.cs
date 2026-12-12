@@ -27,9 +27,11 @@ public class CoreAppViewWindow : CoreUIHostWindow2
         TaskCompletionSource<CoreAppViewWindow> taskCompletionSource = new();
         Thread wndThread = STAThreadingModel.CreateSTAThread(() =>
         {
-            CoreAppViewWindow window = new(frameworkViewSource);
+            IFrameworkView frameworkView = frameworkViewSource.CreateView();
+            CoreAppViewWindow window = new(frameworkView);
             taskCompletionSource.SetResult(window);
-            window.Dispatcher.ProcessEvents(CoreProcessEventsOption.ProcessUntilQuit);
+            frameworkView.Run();
+            frameworkView.Uninitialize();
         });
         wndThread.Start();
         return taskCompletionSource.Task;
@@ -47,8 +49,6 @@ public class CoreAppViewWindow : CoreUIHostWindow2
         wndThread.Start();
         return taskCompletionSource.Task;
     }
-
-    public CoreAppViewWindow(IFrameworkViewSource frameworkViewSource) : this(frameworkViewSource.CreateView()) { }
 
     public CoreAppViewWindow(IFrameworkView frameworkView) : this()
         => SetFrameworkView(frameworkView);

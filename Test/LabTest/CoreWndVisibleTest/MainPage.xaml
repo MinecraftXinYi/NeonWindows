@@ -8,7 +8,9 @@
     mc:Ignorable="d"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 
-    <Grid>
+    <StackPanel>
+        <TextBox x:Name="textBox1" MinWidth="40" IsSpellCheckEnabled="False" />
         <Button Content="Consolidate" Click="Button1_Click" />
-    </Grid>
+        <Button Content="Create New View" Click="Button2_Click" />
+    </StackPanel>
 </Page>

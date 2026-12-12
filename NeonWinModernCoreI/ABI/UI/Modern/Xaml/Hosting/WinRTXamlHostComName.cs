@@ -2,7 +2,7 @@
 
 public static class WinRTXamlHostComName
 {
-    public static readonly string
+    public const string
         WUXHXamlPresenter = "Windows.UI.Xaml.Hosting.XamlPresenter",
         WUXHXamlRuntime = "Windows.UI.Xaml.Hosting.XamlRuntime";
 }

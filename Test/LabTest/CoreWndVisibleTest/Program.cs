@@ -1,22 +1,31 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
+using System.Diagnostics;
+using Windows.ApplicationModel.Core;
 using Windows.UI.Xaml;
 
 namespace CoreWndVisibleTest
 {
     internal static class Program
     {
+        [STAThread]
         static void Main(string[] args)
         {
-            AllocConsole();
-            Application.Start((p) => new App());
+            int tid = Environment.CurrentManagedThreadId;
+            Debug.WriteLine($"ManagedThreadId: {tid}");
+            CoreApplication.Exiting += OnExit;
+            Application.Start((p) =>
+            {
+                tid = Environment.CurrentManagedThreadId;
+                Debug.WriteLine($"ManagedThreadId: {tid}");
+                new App();
+            });
+            //FrameworkViewSource viewSource = new FrameworkViewSource();
+            //new App();
+            //CoreApplication.Run(viewSource);
+            CoreApplication.Exiting -= OnExit;
         }
 
-        [DllImport("KernelBase.dll")]
-        private static extern int AllocConsole();
+        static void OnExit(object sender, object o)
+            => Debug.WriteLine("Exiting...");
     }
 }

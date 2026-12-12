@@ -5,10 +5,10 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
-using System.Threading.Tasks;
 using Windows.ApplicationModel;
 using Windows.ApplicationModel.Activation;
 using Windows.ApplicationModel.Core;
+using Windows.Foundation;
 using Windows.UI.Core;
 using Windows.UI.ViewManagement;
 using Windows.UI.Xaml;
@@ -50,7 +50,6 @@ namespace NeonWinModernAppSample
                 rootFrame = new Frame();
                 rootFrame.NavigationFailed += OnNavigationFailed;
 
-                if (IsUWP)
                 if (e.PreviousExecutionState == ApplicationExecutionState.Terminated)
                 {
                     // TODO: Load state from previously suspended application
@@ -59,8 +58,8 @@ namespace NeonWinModernAppSample
                 // Place the frame in the current Window
                 Window.Current.Content = rootFrame;
             }
-
-            if ((!IsUWP) || e.PrelaunchActivated == false)
+            Debug.WriteLine($"MTID: {Environment.CurrentManagedThreadId}");
+            if (e.PrelaunchActivated == false)
             {
                 if (rootFrame.Content == null)
                 {
@@ -137,12 +136,13 @@ namespace NeonWinModernAppSample
         {
             CoreApplicationView view = CoreApplication.CreateNewView();
             int viewId = default;
-            _ = view.Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
+            IAsyncAction asyncAction = view.Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
             {
                 Window.Current.Content = new MainPage();
                 Window.Current.Activate();
                 viewId = ApplicationView.GetForCurrentView().Id;
             });
+            asyncAction.Wait();
             _ = ApplicationViewSwitcher.TryShowAsStandaloneAsync(viewId);
             return view;
         }

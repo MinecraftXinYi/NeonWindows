@@ -5,7 +5,7 @@ namespace NeonWindows.System;
 /// <summary>
 /// 管理 Win32 应用程序的控制台。
 /// </summary>
-public static class Win32Console
+public static class WinConsole
 {
     /// <summary>
     /// 将当前进程附加到控制台。

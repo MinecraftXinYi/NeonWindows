@@ -1,20 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.ApplicationModel;
 using Windows.ApplicationModel.Activation;
+using Windows.ApplicationModel.Core;
 using Windows.Foundation;
-using Windows.Foundation.Collections;
 using Windows.UI.Core;
+using Windows.UI.ViewManagement;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
-using Windows.UI.Xaml.Controls.Primitives;
-using Windows.UI.Xaml.Data;
-using Windows.UI.Xaml.Input;
-using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml.Navigation;
 
 namespace CoreWndVisibleTest
@@ -61,6 +54,8 @@ namespace CoreWndVisibleTest
                 Window.Current.Content = rootFrame;
 
                 // Test
+                int tid = Environment.CurrentManagedThreadId;
+                Debug.WriteLine($"ManagedThreadId: {tid}");
                 Window.Current.CoreWindow.VisibilityChanged += OnCoreWindowVisibleChanged;
             }
 
@@ -105,6 +100,21 @@ namespace CoreWndVisibleTest
         private static void OnCoreWindowVisibleChanged(CoreWindow sender, VisibilityChangedEventArgs e)
         {
             Debug.WriteLine(e.ToString());
+        }
+
+        internal static CoreApplicationView CreteNewView()
+        {
+            CoreApplicationView view = CoreApplication.CreateNewView();
+            int viewId = 0;
+            IAsyncAction asyncAction = view.Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () =>
+            {
+                Window.Current.Content = new MainPage();
+                Window.Current.Activate();
+                viewId = ApplicationView.GetForCurrentView().Id;
+            });
+            asyncAction.AsTask().Wait();
+            _ = ApplicationViewSwitcher.TryShowAsStandaloneAsync(viewId);
+            return view;
         }
     }
 }

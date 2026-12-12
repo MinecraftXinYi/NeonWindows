@@ -1,7 +1,7 @@
 ﻿using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.ApplicationModel.DynamicDependency;
-using NeonWindows.ApplicationModel;
+using NeonWindows.ApplicationModel.Core;
 using System;
 using System.Threading;
 using WinRT;
@@ -13,7 +13,7 @@ internal static class Program
     internal static void Main(string[] args)
     {
         ComWrappersSupport.InitializeComWrappers();
-        if (!Win32AppModel.IsRunningAsAppX)
+        if (!CurrentWinAppModel.IsRunningAsAppX)
         {
             PackageVersion packageVersion;
             packageVersion.Major = 8000;
