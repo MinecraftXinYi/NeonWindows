@@ -21,24 +21,29 @@ public static class CoreInputBuilder
 
     public static ICoreInputSourceBase CreateCoreInputWithWindowHandle(nint hWnd)
     {
-        Marshal.ThrowExceptionForHR(CoreUICoreInputApi.PrivateCreateCoreInputWithHwnd(hWnd, typeof(ICoreInputSourceBase).GUID, out nint ppv));
-        return (ICoreInputSourceBase)Marshal.GetObjectForIUnknown(ppv);
+        Marshal.ThrowExceptionForHR(CoreUICoreInputApi.PrivateCreateCoreInputWithHwnd(hWnd, typeof(ICoreInputSourceBase).GUID, out nint pv));
+        return (ICoreInputSourceBase)Marshal.GetObjectForIUnknown(pv);
     }
 
     internal static nint CreateCoreInputInternal(COREINPUT_TYPE type, CoreInputDeviceTypes inputDeviceTypes)
     {
         COREINPUT_POINTER_TYPE pointerTypes = (COREINPUT_POINTER_TYPE)inputDeviceTypes;
-        Marshal.ThrowExceptionForHR(CoreUICoreInputApi.PrivateCreateCoreInput(type, pointerTypes, COREINPUT_FLAGS.CIF_NONE, typeof(ICoreInputSourceBase).GUID, out nint ppv));
-        return ppv;
+        Marshal.ThrowExceptionForHR(CoreUICoreInputApi.PrivateCreateCoreInput(type, pointerTypes, COREINPUT_FLAGS.CIF_NONE, typeof(ICoreInputSourceBase).GUID, out nint pv));
+        return pv;
     }
 
     internal static nint CreateCoreInputInternal2(CoreWindow coreWindow, COREINPUT_TYPE type, CoreInputDeviceTypes inputDeviceTypes)
     {
         COREINPUT_POINTER_TYPE pointerTypes = (COREINPUT_POINTER_TYPE)inputDeviceTypes;
-        nint pCoreWindow = MarshalInspectable<CoreWindow>.FromManaged(coreWindow);
-        int hr = CoreUICoreInputApi.PrivateCreateCoreInputEx(type, pointerTypes, pCoreWindow, COREINPUT_FLAGS.CIF_NONE, typeof(ICoreInputSourceBase).GUID, out nint ppv);
-        Marshal.Release(pCoreWindow);
-        Marshal.ThrowExceptionForHR(hr);
-        return ppv;
+        nint pCoreWindow = MarshalInspectable<CoreWindow>.FromManaged(coreWindow), pv;
+        try
+        {
+            Marshal.ThrowExceptionForHR(CoreUICoreInputApi.PrivateCreateCoreInputEx(type, pointerTypes, pCoreWindow, COREINPUT_FLAGS.CIF_NONE, typeof(ICoreInputSourceBase).GUID, out pv));
+        }
+        finally
+        {
+            Marshal.Release(pCoreWindow);
+        }
+        return pv;
     }
 }

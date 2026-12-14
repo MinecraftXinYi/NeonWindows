@@ -19,13 +19,23 @@ public static class CoreUITextInputPatch
 
     internal static nint InitializeTextInputProducerForConsumer(ITextInputConsumer textInputConsumer)
     {
-        nint pTextInputConsumer = textInputConsumer.ToUnmanaged();
-        int hr = CoreUITextInputApi.PrivateCreateTextInputProducer(pTextInputConsumer, out nint pTextInputProducer);
-        Marshal.Release(pTextInputConsumer);
-        Marshal.ThrowExceptionForHR(hr);
-        hr = textInputConsumer.SetTextInputProducer(pTextInputProducer);
-        Marshal.Release(pTextInputProducer);
-        Marshal.ThrowExceptionForHR(hr);
+        nint pTextInputConsumer = textInputConsumer.ToUnmanaged(), pTextInputProducer;
+        try
+        {
+            Marshal.ThrowExceptionForHR(CoreUITextInputApi.PrivateCreateTextInputProducer(pTextInputConsumer, out pTextInputProducer));
+        }
+        finally
+        {
+            Marshal.Release(pTextInputConsumer);
+        }
+        try
+        {
+            Marshal.ThrowExceptionForHR(textInputConsumer.SetTextInputProducer(pTextInputProducer));
+        }
+        finally
+        {
+            Marshal.Release(pTextInputProducer);
+        }
         return pTextInputProducer;
     }
 }

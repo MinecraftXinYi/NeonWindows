@@ -22,13 +22,14 @@ public class CoreAppViewWindow : CoreUIHostWindow2
     /// <returns>The <see cref="CoreAppViewWindow"/> for the currently active thread, or null if no such <see cref="CoreAppViewWindow"/> exists.</returns>
     public new static CoreAppViewWindow? GetForCurrentThread() => CurrentWindowInstance as CoreAppViewWindow;
 
-    public static Task<CoreAppViewWindow> CreateOnNewThread(IFrameworkViewSource frameworkViewSource)
+    public static Task<CoreAppViewWindow> CreateOnNewThread(IFrameworkViewSource frameworkViewSource, string? entryPoint = null)
     {
         TaskCompletionSource<CoreAppViewWindow> taskCompletionSource = new();
         Thread wndThread = STAThreadingModel.CreateSTAThread(() =>
         {
             IFrameworkView frameworkView = frameworkViewSource.CreateView();
             CoreAppViewWindow window = new(frameworkView);
+            if (entryPoint is not null) frameworkView.Load(entryPoint);
             taskCompletionSource.SetResult(window);
             frameworkView.Run();
             frameworkView.Uninitialize();

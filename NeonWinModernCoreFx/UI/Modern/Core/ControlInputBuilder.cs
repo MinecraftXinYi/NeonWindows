@@ -15,10 +15,15 @@ public static class ControlInputBuilder
 
     public static CoreComponentInputSource CreateCoreComponentInputSource(this CoreWindow coreWindow)
     {
-        nint pCoreWindow = MarshalInspectable<CoreWindow>.FromManaged(coreWindow);
-        int hr = CoreUIControlInputApi.CreateControlInputEx(pCoreWindow, typeof(ICoreInputSourceBase).GUID, out nint pCoreComponentInputSource);
-        Marshal.Release(pCoreWindow);
-        Marshal.ThrowExceptionForHR(hr);
+        nint pCoreWindow = MarshalInspectable<CoreWindow>.FromManaged(coreWindow), pCoreComponentInputSource;
+        try
+        {
+            Marshal.ThrowExceptionForHR(CoreUIControlInputApi.CreateControlInputEx(pCoreWindow, typeof(ICoreInputSourceBase).GUID, out pCoreComponentInputSource));
+        }
+        finally
+        {
+            Marshal.Release(pCoreWindow);
+        }
         return (CoreComponentInputSource)Marshal.GetObjectForIUnknown(pCoreComponentInputSource);
     }
 }

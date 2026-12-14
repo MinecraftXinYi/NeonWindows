@@ -8,6 +8,10 @@ namespace NeonWindows.ABI.ApplicationModel.Modern.Activation;
 [Guid(WinRTAppActivationComGuid.IID_IActivationEventCallback)]
 public interface IActivationEventCallback
 {
+    /// <summary>
+    /// 表示已处理激活事件。
+    /// </summary>
+    /// <returns>**HRESULT**</returns>
     [PreserveSig]
     int ActivationHandled();
 }

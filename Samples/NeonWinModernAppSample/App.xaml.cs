@@ -1,6 +1,8 @@
 ﻿using NeonWindows.ApplicationModel;
 using NeonWindows.UI.Modern.Desktop;
+using NeonWindows.UI.Modern.Xaml;
 using NeonWindows.UI.Modern.Xaml.Desktop;
+using NeonWindows.UI.Modern.Xaml.Hosting;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -40,6 +42,7 @@ namespace NeonWinModernAppSample
         /// <inheritdoc/>
         protected override void OnLaunched(LaunchActivatedEventArgs e)
         {
+            if (ModernXamlApp.IsLaunchedActivationReEntrance) return;
             Debug.WriteLine("OnLunched method invoked.");
 
             // Do not repeat app initialization when the Window already has content,
@@ -121,12 +124,12 @@ namespace NeonWinModernAppSample
         {
             Thread thread = STAThreadingModel.CreateSTAThread(() =>
             {
-                WindowsXamlManager xamlManager = WindowsXamlManager.InitializeForCurrentThread();
+                XamlFrameworkManager.GetOrCreateXamlManagerForCurrentThread();
                 DesktopXamlWindow window = new(new MainPage());
                 window.Show();
                 //window.Dispatcher.ProcessEvents(CoreProcessEventsOption.ProcessUntilQuit);
                 System.Windows.Forms.Application.Run(window);
-                xamlManager.Dispose();
+                XamlFrameworkManager.CloseXamlManagerForCurrentThread();
             });
             thread.Start();
             return thread;

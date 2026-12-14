@@ -21,6 +21,12 @@ namespace NeonWindows.UI.Modern.Xaml.Desktop;
 /// </summary>
 public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
 {
+    /// <summary>
+    /// Indicates whether there is a XamlHost instance on initialization for the currently active thread.
+    /// </summary>
+    [field: ThreadStatic]
+    public static bool HasInstanceInitialization { get; private set; } = false;
+
     public override DispatcherQueue DispatcherQueue { get; } = null!;
 
     /// <summary>
@@ -33,6 +39,7 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
     public WindowsXamlHostBase()
     {
         if (ComponentHelper.IsDesigntime) return;
+        HasInstanceInitialization = true;
         InitializeControlStyles();
         // Must be a container control with TabStop == false to allow nested UWP XAML Focus
         // BUGBUG: Uncomment when nested Focus is available
@@ -91,6 +98,7 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
             // Set window style required by container control to support Focus.
             XamlSourceWin32Window?.SetLong(WINDOW_LONG_PTR_INDEX.GWL_EXSTYLE, (int)WINDOW_EX_STYLE.WS_EX_CONTROLPARENT);
             if (ContentInternal is not null) windowXamlSource.Content = ContentInternal;
+            HasInstanceInitialization = false;
         }
         base.OnHandleCreated(e);
     }

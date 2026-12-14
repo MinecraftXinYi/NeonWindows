@@ -21,8 +21,13 @@ public static class NonImmersiveViewDirect
     public static void ActivateView(CoreApplicationView view, ActivationEventCallback callback, IActivatedEventArgs args)
     {
         nint pArgs = MarshalInterface<IActivatedEventArgs>.FromManaged(args);
-        int hr = view.As<ICoreApplicationViewInternal>().Activate(callback, pArgs, default);
-        MarshalInterface<IActivatedEventArgs>.DisposeAbi(pArgs);
-        ExceptionHelpers.ThrowExceptionForHR(hr);
+        try
+        {
+            ExceptionHelpers.ThrowExceptionForHR(view.As<ICoreApplicationViewInternal>().Activate(callback, pArgs, default));
+        }
+        finally
+        {
+            MarshalInterface<IActivatedEventArgs>.DisposeAbi(pArgs);
+        }
     }
 }

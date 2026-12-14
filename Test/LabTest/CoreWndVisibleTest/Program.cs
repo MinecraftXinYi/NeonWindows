@@ -13,12 +13,13 @@ namespace CoreWndVisibleTest
             int tid = Environment.CurrentManagedThreadId;
             Debug.WriteLine($"ManagedThreadId: {tid}");
             CoreApplication.Exiting += OnExit;
-            Application.Start((p) =>
-            {
-                tid = Environment.CurrentManagedThreadId;
-                Debug.WriteLine($"ManagedThreadId: {tid}");
-                new App();
-            });
+            //Application.Start((p) =>
+            //{
+            //    tid = Environment.CurrentManagedThreadId;
+            //    Debug.WriteLine($"ManagedThreadId: {tid}");
+            //    new App();
+            //});
+            Application.Start(null);
             //FrameworkViewSource viewSource = new FrameworkViewSource();
             //new App();
             //CoreApplication.Run(viewSource);

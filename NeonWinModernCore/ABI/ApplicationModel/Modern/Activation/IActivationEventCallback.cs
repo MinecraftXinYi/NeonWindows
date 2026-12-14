@@ -18,6 +18,10 @@ public partial interface IActivationEventCallback
     [PreserveSig]
     internal int GetTrustLevel(out TrustLevel trustLevel);
 
+    /// <summary>
+    /// 表示已处理激活事件。
+    /// </summary>
+    /// <returns>**HRESULT**</returns>
     [PreserveSig]
     int ActivationHandled();
 }

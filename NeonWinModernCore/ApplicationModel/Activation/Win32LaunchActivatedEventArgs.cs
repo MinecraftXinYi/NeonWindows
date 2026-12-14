@@ -4,7 +4,10 @@ using Windows.UI.ViewManagement;
 
 namespace NeonWindows.ApplicationModel.Activation;
 
-public partial class Win32LaunchActivatedEventArgs : IActivatedEventArgsWithUser, IApplicationViewActivatedEventArgs, ILaunchActivatedEventArgs2, IPrelaunchActivatedEventArgs, IViewSwitcherProvider
+/// <summary>
+/// 用于 Win32 模式，在启动应用时提供事件信息。
+/// </summary>
+public sealed partial class Win32LaunchActivatedEventArgs : IActivatedEventArgsWithUser, IApplicationViewActivatedEventArgs, ILaunchActivatedEventArgs2, IPrelaunchActivatedEventArgs, IViewSwitcherProvider
 {
     public string Arguments { get; set; } = string.Empty;
 
