@@ -6,7 +6,8 @@ namespace NeonWindows.ABI.ApplicationModel;
 public struct SWITCH_CONTEXT_ATTRIBUTE
 {
     public ulong ContextUpdateCounter;
-    public int AllowContextUpdate;
-    public int EnableTrace;
+
+    public int AllowContextUpdate, EnableTrace;
+
     public ulong EtwHandle;
 }

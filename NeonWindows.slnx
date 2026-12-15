@@ -77,9 +77,6 @@
     <Project Path="Test/LabTest/NWBNtUserDpiContextApiTest/NWBNtUserDpiContextApiTest.csproj">
       <Platform Solution="*|x64" Project="x64" />
     </Project>
-    <Project Path="Test/LabTest/NWBUwpWinFormsTest/NWBUwpWinFormsTest.csproj">
-      <Platform Solution="*|x64" Project="x64" />
-    </Project>
     <Project Path="Test/LabTest/WinFormsDpiAwareTest0/WinFormsDpiAwareTest0.csproj">
       <Platform Solution="*|x64" Project="x64" />
     </Project>

@@ -6,5 +6,6 @@ namespace NeonWindows.ABI.ApplicationModel;
 public struct SWITCH_CONTEXT
 {
     public SWITCH_CONTEXT_ATTRIBUTE Attribute;
+
     public SWITCH_CONTEXT_DATA Data;
 }

@@ -9,7 +9,7 @@ using Windows.System;
 using Windows.UI.Xaml;
 
 Debug.WriteLine($"MTID: {Environment.CurrentManagedThreadId}");
-if (!CurrentWinAppModel.IsRunningAsAppX) WinAppCompatHelper.TrySetOSMaxVersionTestedForCurrentProcess(WinAppCompatHelper.RecommendedOSMaxVersionTested_1);
+if (!CurrentWinAppModel.IsRunningAsAppX) WinAppCompatHelper.SetOSMaxVersionTestedForCurrentProcess(new Version(10, 0, 19041, 0));
 //FrameworkViewSource frameworkViewSource = new();
 //new App(CurrentWinAppModel.IsRunningAsUwp);
 //ModernCoreApp.Run(frameworkViewSource);
