@@ -1,1 +1,1 @@
-﻿IXamlSourceTransparency
+﻿IClassFactory
