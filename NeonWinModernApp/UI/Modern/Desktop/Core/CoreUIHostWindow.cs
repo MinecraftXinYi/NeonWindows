@@ -25,8 +25,8 @@ public abstract class CoreUIHostWindow : Form
 
     public CoreUIHostWindow()
     {
-        Size = DesktopWindowInitialization.ModernWindowDefaultSize;
-        MinimumSize = DesktopWindowInitialization.ModernWindowMinimumSize;
+        Size = DesktopWindowInitialization.ModernWindowDefaultSizeBase;
+        MinimumSize = DesktopWindowInitialization.ModernWindowMinimumSizeBase;
         Text = DesktopWindowInitialization.ModernWindowDefaultTitle;
     }
 

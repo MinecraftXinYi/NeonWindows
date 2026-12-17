@@ -49,17 +49,17 @@ public static class AppDpiAwareness
         {
             try
             {
-                bool success;
+                bool succeeded;
                 PROCESS_DPI_AWARENESS dpiAwareness;
                 try
                 {
-                    success = ProcessDpiAwarenessApi.GetProcessDpiAwareness(hProcess, out dpiAwareness) == 0x00000000;
+                    succeeded = ProcessDpiAwarenessApi.GetProcessDpiAwareness(hProcess, out dpiAwareness) >= 0;
                 }
                 catch (TypeLoadException)
                 {
-                    success = ProcessDpiAwarenessApi2.GetProcessDpiAwarenessInternal(hProcess, out dpiAwareness);
+                    succeeded = ProcessDpiAwarenessApi2.GetProcessDpiAwarenessInternal(hProcess, out dpiAwareness);
                 }
-                return success ? DpiModeEnumConvert.FromProcessDpiAwarenessEnum(dpiAwareness) : null;
+                return succeeded ? DpiModeEnumConvert.FromProcessDpiAwarenessEnum(dpiAwareness) : null;
             }
             catch (TypeLoadException)
             {
@@ -90,7 +90,7 @@ public static class AppDpiAwareness
                 if (!dpiAwareness.HasValue) return false;
                 try
                 {
-                    return ProcessDpiAwarenessApi.SetProcessDpiAwareness(dpiAwareness.Value) == 0x00000000;
+                    return ProcessDpiAwarenessApi.SetProcessDpiAwareness(dpiAwareness.Value) >= 0;
                 }
                 catch (TypeLoadException)
                 {

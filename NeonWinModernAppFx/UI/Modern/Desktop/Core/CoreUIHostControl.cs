@@ -27,7 +27,7 @@ public abstract class CoreUIHostControl : ContainerControl
         get
         {
             CreateParams cp = base.CreateParams;
-            cp.ExStyle |= (int)WINDOW_EX_STYLE.WS_EX_NOREDIRECTIONBITMAP;
+            if (!ComponentHelper.IsDesigntime) cp.ExStyle |= (int)WINDOW_EX_STYLE.WS_EX_NOREDIRECTIONBITMAP;
             return cp;
         }
     }

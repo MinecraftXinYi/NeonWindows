@@ -11,6 +11,8 @@ public sealed class Win32ModernAppPreloader : IDisposable
 
     private readonly List<nint> dllHandles = new();
 
+    private bool disposed = false;
+
     public Win32ModernAppPreloader()
     {
         foreach (string dllName in preloadDlls) dllHandles.Add(LibLoaderApi.LoadLibraryExW(dllName, default, default));
@@ -18,7 +20,8 @@ public sealed class Win32ModernAppPreloader : IDisposable
 
     public void Dispose()
     {
+        if (disposed) return;
         foreach (nint dllHandle in dllHandles) LibLoaderApi.FreeLibrary(dllHandle);
-        GC.SuppressFinalize(this);
+        disposed = true;
     }
 }

@@ -35,8 +35,7 @@ public unsafe static class ImmersiveAppTheme
                 UXThemeAppModeApi.SetPreferredAppMode(value ? PreferredAppMode.ForceDark : PreferredAppMode.Default);
                 UXThemeAppModeApi.FlushMenuThemes();
             }
-            catch (TypeLoadException)
-            { }
+            catch (TypeLoadException) { }
         }
     }
 
