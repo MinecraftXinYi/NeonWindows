@@ -29,5 +29,33 @@ public unsafe static class AppModelApi
         }
     }
 
+    /// <summary>
+    /// 获取指定进程的包系列名称。
+    /// </summary>
+    /// <param name="hProcess">具有 PROCESS_QUERY_INFORMATION 或 PROCESS_QUERY_LIMITED_INFORMATION 访问权限的进程句柄。</param>
+    /// <param name="packageFamilyNameLength">输入时， packageFamilyName 缓冲区的大小（以字符为单位）。 输出时，返回包系列名称的大小（以字符为单位），包括 null 终止符。</param>
+    /// <param name="packageFamilyName">包系列名称。</param>
+    /// <returns>如果函数成功，则返回 ERROR_SUCCESS。 否则，函数将返回错误代码。</returns>
+    public static long GetPackageFamilyName(nint hProcess, uint* packageFamilyNameLength, char* packageFamilyName)
+    {
+        try
+        {
+            [DllImport(Win32DllName.KernelBase, ExactSpelling = true)]
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+            static extern long GetPackageFamilyName(nint hProcess, uint* packageFamilyNameLength, char* packageFamilyName);
+            return GetPackageFamilyName(hProcess, packageFamilyNameLength, packageFamilyName);
+        }
+        catch (TypeLoadException)
+        {
+            [DllImport(Win32DllName.Kernel32, ExactSpelling = true)]
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+            static extern long GetPackageFamilyName(nint hProcess, uint* packageFamilyNameLength, char* packageFamilyName);
+            return GetPackageFamilyName(hProcess, packageFamilyNameLength, packageFamilyName);
+        }
+    }
+
+    /// <summary>
+    /// 进程没有程序包标识符。
+    /// </summary>
     public const long APPMODEL_ERROR_NO_PACKAGE = 15700L;
 }

@@ -1,1 +1,1 @@
-﻿IClassFactory
+﻿TOKEN_READ
