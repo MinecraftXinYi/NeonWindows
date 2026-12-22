@@ -10,7 +10,7 @@ namespace NeonWindows.ABI.ApplicationModel.Modern.Activation;
 public partial interface IActivationEventCallback
 {
     [PreserveSig]
-    internal int GetIids(out ulong iidCount, out nint iids);
+    internal int GetIids(out uint iidCount, out nint iids);
 
     [PreserveSig]
     internal int GetRuntimeClassName(out nint className);
