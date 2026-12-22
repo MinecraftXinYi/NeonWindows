@@ -8,23 +8,19 @@ Console.ReadKey();
 Thread thread = new(() =>
 {
     Console.WriteLine("Testing native api GetDispatcherQueueForCurrentThread...");
-    DispatcherQueueApi2.GetDispatcherQueueForCurrentThread(out nint pDispatcherQueue);
-    Console.WriteLine($"HRESULT: {Marshal.GetHRForLastWin32Error()}");
+    Console.WriteLine($"HRESULT: {DispatcherQueueApi2.GetDispatcherQueueForCurrentThread(out nint pDispatcherQueue)}");
     Console.WriteLine($"Return value: {pDispatcherQueue}");
     Console.ReadKey();
     Console.WriteLine("Testing native api CreateDispatcherQueueForCurrentThread...");
-    DispatcherQueueApi2.CreateDispatcherQueueForCurrentThread(out pDispatcherQueue);
-    Console.WriteLine($"HRESULT: {Marshal.GetHRForLastWin32Error()}");
+    Console.WriteLine($"HRESULT: {DispatcherQueueApi2.CreateDispatcherQueueForCurrentThread(out pDispatcherQueue)}");
     Console.WriteLine($"Return value: {pDispatcherQueue}");
     Console.ReadKey();
     Console.WriteLine("Testing native api GetDispatcherQueueForCurrentThread...x2");
-    DispatcherQueueApi2.GetDispatcherQueueForCurrentThread(out pDispatcherQueue);
-    Console.WriteLine($"HRESULT: {Marshal.GetHRForLastWin32Error()}");
+    Console.WriteLine($"HRESULT: {DispatcherQueueApi2.GetDispatcherQueueForCurrentThread(out pDispatcherQueue)}");
     Console.WriteLine($"Return value: {pDispatcherQueue}");
     Console.ReadKey();
     Console.WriteLine("Testing native api CreateDispatcherQueueForCurrentThread...x2");
-    DispatcherQueueApi2.CreateDispatcherQueueForCurrentThread(out pDispatcherQueue);
-    Console.WriteLine($"HRESULT: {Marshal.GetHRForLastWin32Error()}");
+    Console.WriteLine($"HRESULT: {DispatcherQueueApi2.CreateDispatcherQueueForCurrentThread(out pDispatcherQueue)}");
     Console.WriteLine($"Return value: {pDispatcherQueue}");
     Console.ReadKey();
     DispatcherQueue dispatcherQueue = DispatcherQueue.FromAbi(pDispatcherQueue);

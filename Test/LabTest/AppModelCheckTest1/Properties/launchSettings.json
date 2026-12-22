@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "AppModelCheckTest1": {
+      "commandName": "MsixPackage"
+    }
+  }
+}

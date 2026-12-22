@@ -32,26 +32,27 @@ public unsafe static class CurrentWinAppModel
     /// <summary>
     /// 指示当前应用是否作为 UWP App 运行。
     /// </summary>
-    public static bool IsRunningAsUwp
+    public static bool IsRunningAsUWP
     {
         get
         {
             if (!IsRunningAsAppX) return false;
             try
             {
-                AppModelApi2.AppPolicyGetWindowingModel(ProcessThreadsApi.GetCurrentProcessToken(), out AppPolicyWindowingModel windowingModel);
-                return windowingModel == AppPolicyWindowingModel.Universal;
-            }
-            catch (TypeLoadException)
-            {
+                PROCESS_UICONTEXT_INFORMATION uiContextInfo;
                 try
                 {
-                    return WinUserImrsivProcApi.IsImmersiveProcess(ProcessThreadsApi.GetCurrentProcess());
+                    WinUserProcessUIContextApi.NtUserGetProcessUIContextInformation(ProcessThreadsApi.GetCurrentProcess(), &uiContextInfo);
                 }
                 catch (TypeLoadException)
                 {
-                    return true;
+                    WinUserProcessUIContextApi.GetProcessUIContextInformation(ProcessThreadsApi.GetCurrentProcess(), &uiContextInfo);
                 }
+                return uiContextInfo.ProcessUIContext == PROCESS_UICONTEXT.PROCESS_UICONTEXT_IMMERSIVE;
+            }
+            catch (TypeLoadException)
+            {
+                return true;
             }
         }
     }

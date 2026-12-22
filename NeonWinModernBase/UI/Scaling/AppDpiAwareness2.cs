@@ -17,7 +17,7 @@ public static class AppDpiAwareness2
         {
             try
             {
-                return DpiModeEnumConvert.FromDpiAwarenessContext(ThreadDpiContextApi.GetThreadDpiAwarenessContext())!.Value;
+                return DpiModeEnumConvert.FromDpiAwarenessContext(ThreadDpiAwarenessContextApi.GetThreadDpiAwarenessContext())!.Value;
             }
             catch (Exception)
             {
@@ -38,7 +38,7 @@ public static class AppDpiAwareness2
         if (dpiContext.IsNull) throw new ArgumentException();
         try
         {
-            return !ThreadDpiContextApi.SetThreadDpiAwarenessContext(dpiContext).IsNull;
+            return !ThreadDpiAwarenessContextApi.SetThreadDpiAwarenessContext(dpiContext).IsNull;
         }
         catch (TypeLoadException)
         {
@@ -60,7 +60,7 @@ public static class AppDpiAwareness2
         if (mixedContext.IsNull) throw new ArgumentException();
         try
         {
-            if (!ProcessDpiContextApi.NtUserSetProcessDpiAwarenessContext((ulong)mixedContext.Value, Convert.ToByte(enforced))) return false;
+            if (!ProcessDpiAwarenessContextApi.NtUserSetProcessDpiAwarenessContext((uint)mixedContext.Value, Convert.ToByte(enforced))) return false;
         }
         catch (TypeLoadException)
         {
@@ -70,7 +70,7 @@ public static class AppDpiAwareness2
         {
             try
             {
-                ThreadDpiContextApi.SetThreadDpiAwarenessContext(mixedContext);
+                ThreadDpiAwarenessContextApi.SetThreadDpiAwarenessContext(mixedContext);
             }
             catch (TypeLoadException) { }
         }
@@ -86,7 +86,7 @@ public static class AppDpiAwareness2
         {
             try
             {
-                return !ThreadDpiContextApi.GetThreadDpiAwarenessContext().IsNull;
+                return !ThreadDpiAwarenessContextApi.GetThreadDpiAwarenessContext().IsNull;
             }
             catch (TypeLoadException)
             {

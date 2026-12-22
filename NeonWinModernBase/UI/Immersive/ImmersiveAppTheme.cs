@@ -54,7 +54,7 @@ public unsafe static class ImmersiveAppTheme
         dwAttribute.cbData = (uint)Marshal.SizeOf(useDarkMode);
         try
         {
-            bool retval = WindowCompositionNativeApi.NtUserGetWindowCompositionAttribute(hWnd, &dwAttribute);
+            bool retval = NtUserWndCompAttribApi.NtUserGetWindowCompositionAttribute(hWnd, &dwAttribute);
             enabled = useDarkMode != 0;
             return retval;
         }
@@ -80,7 +80,7 @@ public unsafe static class ImmersiveAppTheme
         dwAttribute.cbData = (uint)Marshal.SizeOf(useDarkMode);
         try
         {
-            return WindowCompositionNativeApi.NtUserSetWindowCompositionAttribute(hWnd, &dwAttribute);
+            return NtUserWndCompAttribApi.NtUserSetWindowCompositionAttribute(hWnd, &dwAttribute) != 0;
         }
         catch (TypeLoadException)
         {

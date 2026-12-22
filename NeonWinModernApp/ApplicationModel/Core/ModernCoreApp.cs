@@ -30,7 +30,7 @@ public static class ModernCoreApp
     /// <exception cref="InvalidOperationException"></exception>
     public static CoreApplicationView CreateNewView()
     {
-        if (CurrentWinAppModel.IsRunningAsUwp) return CoreApplication.CreateNewView();
+        if (CurrentWinAppModel.IsRunningAsUWP) return CoreApplication.CreateNewView();
         if (mainViewSource is null) throw new InvalidOperationException();
         Task<CoreAppViewWindow> task = CoreAppViewWindow.CreateOnNewThread(mainViewSource, string.Empty);
         task.Wait();
@@ -45,7 +45,7 @@ public static class ModernCoreApp
     /// <exception cref="InvalidOperationException"></exception>
     public static CoreApplicationView CreateNewView(IFrameworkViewSource viewSource)
     {
-        if (CurrentWinAppModel.IsRunningAsUwp) return CoreApplication.CreateNewView(viewSource);
+        if (CurrentWinAppModel.IsRunningAsUWP) return CoreApplication.CreateNewView(viewSource);
         if (mainViewSource is null) throw new InvalidOperationException();
         Task<CoreAppViewWindow> task = CoreAppViewWindow.CreateOnNewThread(viewSource, string.Empty);
         task.Wait();
@@ -58,7 +58,7 @@ public static class ModernCoreApp
     /// <param name="viewSource">An implementation of a view provider factory.</param>
     public static void Run(IFrameworkViewSource viewSource)
     {
-        if (CurrentWinAppModel.IsRunningAsUwp) RunUwp(viewSource);
+        if (CurrentWinAppModel.IsRunningAsUWP) RunUwp(viewSource);
         else RunWin32(viewSource);
     }
 
@@ -127,7 +127,7 @@ public static class ModernCoreApp
     /// </summary>
     public static void Exit()
     {
-        if (CurrentWinAppModel.IsRunningAsUwp) CoreApplication.Exit();
+        if (CurrentWinAppModel.IsRunningAsUWP) CoreApplication.Exit();
         else Application.Exit();
     }
 

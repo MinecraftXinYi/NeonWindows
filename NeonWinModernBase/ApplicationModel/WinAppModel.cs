@@ -1,5 +1,4 @@
 ﻿using NeonWindows.ABI.ApplicationModel;
-using NeonWindows.ABI.System;
 using System;
 
 namespace NeonWindows.ApplicationModel;
@@ -10,57 +9,43 @@ namespace NeonWindows.ApplicationModel;
 public unsafe static class WinAppModel
 {
     /// <summary>
-    /// 检测指定进程是否为 AppX 应用。
+    /// 检测指定进程的 Windows 应用模型。
     /// </summary>
     /// <param name="hProcess">目标进程句柄。</param>
-    /// <returns>指示目标进程是否为 AppX 应用。</returns>
-    public static bool IsAppX(nint hProcess)
+    /// <param name="isAppX">指示目标进程是否为 AppX 应用。</param>
+    /// <param name="isUWP">指示目标进程是否为 UWP 应用。</param>
+    /// <returns>指示操作是否成功。</returns>
+    public static bool DetectProcessAppModel(nint hProcess, out bool isAppX, out bool isUWP)
     {
+        isAppX = false;
+        isUWP = false;
+        PROCESS_UICONTEXT_INFORMATION uiContextInfo;
+        try
+        {
+            if (WinUserProcessUIContextApi.NtUserGetProcessUIContextInformation(hProcess, &uiContextInfo) == 0) return false;
+        }
+        catch (TypeLoadException)
+        {
+            try
+            {
+                if (!WinUserProcessUIContextApi.GetProcessUIContextInformation(hProcess, &uiContextInfo)) return false;
+            }
+            catch (TypeLoadException)
+            {
+                return false;
+            }
+        }
         try
         {
             uint length = sbyte.MaxValue + 1;
             char* buffer = stackalloc char[(int)length];
-            long error = AppModelApi.GetPackageFamilyName(hProcess, &length, buffer);
-            if (error == HandleApi.ERROR_INVALID_HANDLE) return false;
-            return error != AppModelApi.APPMODEL_ERROR_NO_PACKAGE;
+            isAppX = AppModelApi.GetPackageFamilyName(hProcess, &length, buffer) != AppModelApi.APPMODEL_ERROR_NO_PACKAGE;
         }
         catch (TypeLoadException)
         {
             return false;
         }
-    }
-
-    /// <summary>
-    /// 检测指定进程是否为 UWP 应用。
-    /// </summary>
-    /// <param name="hProcess">目标进程句柄。</param>
-    /// <returns>指示目标进程是否为 UWP 应用。</returns>
-    public static bool IsUWP(nint hProcess)
-    {
-        if (!IsAppX(hProcess)) return false;
-        try
-        {
-            if (!ProcessThreadsApi.OpenProcessToken(hProcess, TOKEN_ACCESS_MASK.TOKEN_READ, out nint hToken)) return false;
-            try
-            {
-                AppModelApi2.AppPolicyGetWindowingModel(hToken, out AppPolicyWindowingModel windowingModel);
-                return windowingModel == AppPolicyWindowingModel.Universal;
-            }
-            finally
-            {
-                HandleApi.CloseHandle(hToken);
-            }
-        }
-        catch (TypeLoadException)
-        {
-            try
-            {
-                return WinUserImrsivProcApi.IsImmersiveProcess(hProcess);
-            }
-            catch (TypeLoadException)
-            {
-                return true;
-            }
-        }
+        if (isAppX) isUWP = uiContextInfo.ProcessUIContext == PROCESS_UICONTEXT.PROCESS_UICONTEXT_IMMERSIVE;
+        return true;
     }
 }

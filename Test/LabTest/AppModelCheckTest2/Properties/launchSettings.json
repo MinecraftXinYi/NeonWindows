@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "AppModelCheckTest2 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "AppModelCheckTest2 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

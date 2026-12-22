@@ -18,5 +18,5 @@ ModernXamlApp.Start((p) =>
 {
     SynchronizationContext context = new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread());
     SynchronizationContext.SetSynchronizationContext(context);
-    new App(CurrentWinAppModel.IsRunningAsUwp);
+    new App(CurrentWinAppModel.IsRunningAsUWP);
 });

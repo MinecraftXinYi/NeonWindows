@@ -54,8 +54,5 @@ public unsafe static class AppModelApi
         }
     }
 
-    /// <summary>
-    /// 进程没有程序包标识符。
-    /// </summary>
     public const long APPMODEL_ERROR_NO_PACKAGE = 15700L;
 }

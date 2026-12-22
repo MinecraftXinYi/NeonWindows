@@ -53,7 +53,7 @@ namespace NWBDpiApiTestUwp
             bool callapi1;
             try
             {
-                callapi1 = !ThreadDpiContextApi.GetThreadDpiAwarenessContext().IsNull;
+                callapi1 = !ThreadDpiAwarenessContextApi.GetThreadDpiAwarenessContext().IsNull;
             }
             catch (TypeLoadException)
             {
@@ -62,7 +62,7 @@ namespace NWBDpiApiTestUwp
             bool callapi2;
             try
             {
-                _ = ThreadDpiContextApi.SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT.Null);
+                _ = ThreadDpiAwarenessContextApi.SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT.Null);
                 callapi2 = true;
             }
             catch (TypeLoadException)
@@ -72,7 +72,7 @@ namespace NWBDpiApiTestUwp
             bool callapi3;
             try
             {
-                _ = ProcessDpiContextApi.SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT.DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+                _ = ProcessDpiAwarenessContextApi.SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT.DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
                 callapi3 = true;
             }
             catch (TypeLoadException)

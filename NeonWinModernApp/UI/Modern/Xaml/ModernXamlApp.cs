@@ -22,7 +22,7 @@ public static class ModernXamlApp
     /// <param name="callback">The callback that should be invoked during the initialization sequence.</param>
     public static void Start(ApplicationInitializationCallback callback)
     {
-        if (CurrentWinAppModel.IsRunningAsUwp)
+        if (CurrentWinAppModel.IsRunningAsUWP)
         {
             Application.Start(callback);
             return;

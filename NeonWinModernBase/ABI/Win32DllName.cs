@@ -6,11 +6,12 @@ internal static class Win32DllName
         ExtMsWinRTCoreNtUserDPIL120 = "ext-ms-win-rtcore-ntuser-dpi-l1-2-0",
         Win32U = "win32u.dll",
         SHCore = "SHCore.dll",
-        User32 = "user32.dll",
-        ExtMsWinUxThemeThemesL112 = "ext-ms-win-uxtheme-themes-l1-1-2";
+        User32 = "user32.dll";
 
     internal const string
-        ApiMsWinAppModelRuntimeL112 = "api-ms-win-appmodel-runtime-l1-1-2",
         KernelBase = "KernelBase.dll",
         Kernel32 = "kernel32.dll";
+
+    internal const string
+        ExtMsWinUxThemeThemesL112 = "ext-ms-win-uxtheme-themes-l1-1-2";
 }

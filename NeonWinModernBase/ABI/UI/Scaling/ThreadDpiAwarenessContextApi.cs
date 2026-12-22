@@ -2,7 +2,7 @@
 
 namespace NeonWindows.ABI.UI.Scaling;
 
-public static class ThreadDpiContextApi
+public static class ThreadDpiAwarenessContextApi
 {
     /// <summary>
     /// 获取当前线程的 <see cref="DPI_AWARENESS_CONTEXT"/> 。

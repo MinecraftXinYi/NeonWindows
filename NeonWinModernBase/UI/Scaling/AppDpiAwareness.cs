@@ -43,7 +43,7 @@ public static class AppDpiAwareness
     {
         try
         {
-            return DpiModeEnumConvert.FromDpiAwarenessContext(ProcessDpiContextApi.NtUserGetProcessDpiAwarenessContext(hProcess));
+            return DpiModeEnumConvert.FromDpiAwarenessContext(ProcessDpiAwarenessContextApi.NtUserGetProcessDpiAwarenessContext(hProcess));
         }
         catch (TypeLoadException)
         {
@@ -80,7 +80,7 @@ public static class AppDpiAwareness
         {
             DPI_AWARENESS_CONTEXT dpiContext = DpiModeEnumConvert.ToCommonDpiAwarenessContext(mode);
             if (dpiContext.IsNull) throw new ArgumentException();
-            return ProcessDpiContextApi.SetProcessDpiAwarenessContext(dpiContext);
+            return ProcessDpiAwarenessContextApi.SetProcessDpiAwarenessContext(dpiContext);
         }
         catch (TypeLoadException)
         {

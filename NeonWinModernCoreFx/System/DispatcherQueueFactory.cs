@@ -45,7 +45,7 @@ public static class DispatcherQueueFactory
     /// <returns>创建的 <see cref="DispatcherQueue"/> 实例。</returns>
     public static DispatcherQueue CreateDispatcherQueueForCurrentThread2()
     {
-        DispatcherQueueApi2.CreateDispatcherQueueForCurrentThread(out nint pDispatcherQueue);
+        Marshal.ThrowExceptionForHR(DispatcherQueueApi2.CreateDispatcherQueueForCurrentThread(out nint pDispatcherQueue));
         return (DispatcherQueue)Marshal.GetObjectForIUnknown(pDispatcherQueue);
     }
 
