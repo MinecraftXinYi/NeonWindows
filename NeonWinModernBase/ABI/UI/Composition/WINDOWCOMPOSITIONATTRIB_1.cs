@@ -1,9 +1,9 @@
 ﻿namespace NeonWindows.ABI.UI.Composition;
 
 /// <summary>
-/// Specifies options used by the <see cref="WindowCompositionAttribData"/> structure.
+/// Specifies options used by the <see cref="WINDOWCOMPOSITIONATTRIBDATA"/> structure.
 /// </summary>
-public enum WindowCompositionAttrib
+public enum WINDOWCOMPOSITIONATTRIB
 {
     WCA_UNDEFINED,
 

@@ -17,8 +17,8 @@ public unsafe static class BackdropComposition
     /// <returns>指示操作是否成功。</returns>
     public static bool GetHostBackdropBrushState(nint hWnd, out bool enabled)
     {
-        WindowCompositionAttribData dwAttribute;
-        dwAttribute.Attrib = WindowCompositionAttrib.WCA_ACCENT_POLICY;
+        WINDOWCOMPOSITIONATTRIBDATA dwAttribute;
+        dwAttribute.Attrib = WINDOWCOMPOSITIONATTRIB.WCA_ACCENT_POLICY;
         AccentPolicy policy;
         dwAttribute.pvData = &policy;
         dwAttribute.cbData = (uint)Marshal.SizeOf(policy);
@@ -42,8 +42,8 @@ public unsafe static class BackdropComposition
     /// <returns>指示操作是否成功。</returns>
     public static bool EnableHostBackdropBrush(nint hWnd)
     {
-        WindowCompositionAttribData dwAttribute;
-        dwAttribute.Attrib = WindowCompositionAttrib.WCA_ACCENT_POLICY;
+        WINDOWCOMPOSITIONATTRIBDATA dwAttribute;
+        dwAttribute.Attrib = WINDOWCOMPOSITIONATTRIB.WCA_ACCENT_POLICY;
         AccentPolicy policy;
         policy.AccentState = AccentState.ENABLE_HOSTBACKDROP;
         dwAttribute.pvData = &policy;

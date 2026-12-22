@@ -48,8 +48,8 @@ public unsafe static class ImmersiveAppTheme
     public static bool GetImmersiveDarkModeForWindow(nint hWnd, out bool enabled)
     {
         int useDarkMode = 0;
-        WindowCompositionAttribData dwAttribute;
-        dwAttribute.Attrib = WindowCompositionAttrib.WCA_USEDARKMODECOLORS;
+        WINDOWCOMPOSITIONATTRIBDATA dwAttribute;
+        dwAttribute.Attrib = WINDOWCOMPOSITIONATTRIB.WCA_USEDARKMODECOLORS;
         dwAttribute.pvData = &useDarkMode;
         dwAttribute.cbData = (uint)Marshal.SizeOf(useDarkMode);
         try
@@ -74,8 +74,8 @@ public unsafe static class ImmersiveAppTheme
     public static bool SetImmersiveDarkModeForWindow(nint hWnd, bool enabled)
     {
         int useDarkMode = enabled ? 1 : 0;
-        WindowCompositionAttribData dwAttribute;
-        dwAttribute.Attrib = WindowCompositionAttrib.WCA_USEDARKMODECOLORS;
+        WINDOWCOMPOSITIONATTRIBDATA dwAttribute;
+        dwAttribute.Attrib = WINDOWCOMPOSITIONATTRIB.WCA_USEDARKMODECOLORS;
         dwAttribute.pvData = &useDarkMode;
         dwAttribute.cbData = (uint)Marshal.SizeOf(useDarkMode);
         try

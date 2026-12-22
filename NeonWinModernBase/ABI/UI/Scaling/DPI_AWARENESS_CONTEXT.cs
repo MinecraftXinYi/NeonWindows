@@ -10,15 +10,15 @@ public readonly struct DPI_AWARENESS_CONTEXT
 {
     public readonly nint Value;
 
-    public DPI_AWARENESS_CONTEXT(nint value) => this.Value = value;
+    public DPI_AWARENESS_CONTEXT(nint value) => Value = value;
 
     public static readonly DPI_AWARENESS_CONTEXT Null = default;
 
     public bool IsNull => Value == default;
 
-    public override int GetHashCode() => unchecked((int)this.Value);
+    public override int GetHashCode() => unchecked((int)Value);
 
-    public override string ToString() => $"0x{(nuint)this.Value:x}";
+    public override string ToString() => $"0x{(nuint)Value:x}";
 
     public static implicit operator nint(DPI_AWARENESS_CONTEXT value) => value.Value;
 
