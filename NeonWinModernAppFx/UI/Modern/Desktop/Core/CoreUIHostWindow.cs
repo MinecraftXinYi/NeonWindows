@@ -1,7 +1,9 @@
 ﻿using NeonWindows.ABI.UI.Windowing;
 using NeonWindows.UI.Composition;
 using NeonWindows.UI.Scaling;
+using NeonWindows.UI.Windowing;
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 using Windows.System;
 using Windows.UI.Core;
@@ -23,12 +25,7 @@ public abstract class CoreUIHostWindow : Form
     /// </summary>
     public abstract DispatcherQueue DispatcherQueue { get; }
 
-    public CoreUIHostWindow()
-    {
-        Size = DesktopWindowInitialization.ModernWindowDefaultSizeBase;
-        MinimumSize = DesktopWindowInitialization.ModernWindowMinimumSizeBase;
-        Text = DesktopWindowInitialization.ModernWindowDefaultTitle;
-    }
+    public CoreUIHostWindow() => Text = DesktopWindowInitialization.ModernWindowDefaultTitle;
 
     protected override void CreateHandle()
     {
@@ -41,10 +38,14 @@ public abstract class CoreUIHostWindow : Form
         get
         {
             CreateParams cp = base.CreateParams;
+            DefaultWindowConfig.SetUseDefaultRectangle(cp);
             cp.ExStyle |= (int)WINDOW_EX_STYLE.WS_EX_NOREDIRECTIONBITMAP;
             return cp;
         }
     }
+
+    protected override Size DefaultMinimumSize
+        => DesktopWindowInitialization.ModernWindowDefaultMinimumSizeBase.Scale(ScaleHelpers.SystemDpi);
 
     protected override void OnHandleCreated(EventArgs e)
     {

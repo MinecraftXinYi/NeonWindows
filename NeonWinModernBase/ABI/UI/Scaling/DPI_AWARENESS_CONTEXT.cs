@@ -14,15 +14,19 @@ public readonly struct DPI_AWARENESS_CONTEXT
 
     public static readonly DPI_AWARENESS_CONTEXT Null = default;
 
-    public bool IsNull => Value == default;
+    public readonly bool IsNull => Value == default;
 
-    public override int GetHashCode() => unchecked((int)Value);
+    public readonly override int GetHashCode() => unchecked((int)Value);
 
-    public override string ToString() => $"0x{(nuint)Value:x}";
+    public readonly override string ToString() => $"0x{(nuint)Value:x}";
 
     public static implicit operator nint(DPI_AWARENESS_CONTEXT value) => value.Value;
 
     public static explicit operator DPI_AWARENESS_CONTEXT(nint value) => new(value);
+
+    public static implicit operator nuint(DPI_AWARENESS_CONTEXT value) => (nuint)value.Value;
+
+    public static explicit operator DPI_AWARENESS_CONTEXT(nuint value) => new((nint)value);
 
     /// <summary>
     /// DPI 不知道。 此窗口不缩放 DPI 更改，并且始终假定其比例系数为 100% （96 DPI）。 系统将在任何其他 DPI 设置上自动缩放它。

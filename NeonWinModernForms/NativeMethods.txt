@@ -1,4 +1,7 @@
 ﻿GetClientRect
+GetDC
+GetDeviceCaps
+GetDpiForSystem
 GetDpiForWindow
 GetFocus
 GetParent
@@ -9,6 +12,7 @@ GetWindowTextLength
 IsWindow
 IsWindowVisible
 PostMessage
+ReleaseDC
 SendMessage
 SetActiveWindow
 SetFocus
@@ -18,6 +22,10 @@ SetWindowPos
 SetWindowText
 ShowWindow
 ShowWindowAsync
+
+USER_DEFAULT_SCREEN_DPI
+
+CW_USEDEFAULT
 
 WINDOW_EX_STYLE
 WINDOW_STYLE

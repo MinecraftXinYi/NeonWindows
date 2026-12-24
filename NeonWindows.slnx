@@ -7,6 +7,7 @@
   </Configurations>
   <Folder Name="/Generation/">
     <Project Path="Generation/CsWin32Generation/CsWin32Generation.csproj" />
+    <Project Path="Generation/CsWin32GenerationNET8/CsWin32GenerationNET8.csproj" Id="944576df-aee0-43da-951f-1b51c05a6d4b" />
     <Project Path="Generation/CsWinRTGeneration/CsWinRTGeneration.csproj" Id="329dab9b-23cf-4098-b878-25252ce9d049" />
   </Folder>
   <Folder Name="/Samples/">

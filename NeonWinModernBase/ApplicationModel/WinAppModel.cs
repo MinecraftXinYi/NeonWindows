@@ -48,4 +48,31 @@ public unsafe static class WinAppModel
         if (isAppX) isUWP = uiContextInfo.ProcessUIContext == PROCESS_UICONTEXT.PROCESS_UICONTEXT_IMMERSIVE;
         return true;
     }
+
+    /// <summary>
+    /// 检测指定令牌包含的 Windows 应用模型信息 (仅在 OneCoreUAP 平台上可用) 。
+    /// </summary>
+    /// <param name="hToken">目标令牌句柄。</param>
+    /// <param name="isAppX">指示目标应用模型是否为 AppX 。</param>
+    /// <param name="isUWP">指示目标应用模型是否为 UWP 。</param>
+    /// <returns>指示操作是否成功。</returns>
+    public static bool DetectAppModelInfoFromToken(nint hToken, out bool isAppX, out bool isUWP)
+    {
+        isAppX = false;
+        isUWP = false;
+        AppPolicyWindowingModel windowingModel;
+        try
+        {
+            if (AppModelApi2.AppPolicyGetWindowingModel(hToken, out windowingModel) != 0) return false;
+        }
+        catch (TypeLoadException)
+        {
+            return false;
+        }
+        uint length = sbyte.MaxValue + 1;
+        char* buffer = stackalloc char[(int)length];
+        isAppX = AppModelApi.GetPackageFamilyNameFromToken(hToken, &length, buffer) != AppModelApi.APPMODEL_ERROR_NO_PACKAGE;
+        if (isAppX) isUWP = windowingModel == AppPolicyWindowingModel.Universal;
+        return true;
+    }
 }

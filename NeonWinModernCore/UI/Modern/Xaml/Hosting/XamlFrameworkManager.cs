@@ -37,7 +37,8 @@ public static class XamlFrameworkManager
     /// </summary>
     public static void CloseXamlManagerForCurrentThread()
     {
-        windowsXamlManager?.Dispose();
+        if (windowsXamlManager is null) return;
+        windowsXamlManager.Dispose();
         windowsXamlManager = null;
     }
 }
