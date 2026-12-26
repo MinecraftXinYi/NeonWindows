@@ -1,5 +1,5 @@
 ﻿using NeonWindows.ABI.UI.Composition;
-using NeonWindows.ABI.UI.UxTheme;
+using NeonWindows.ABI.UI.Immersive;
 using System;
 using System.Runtime.InteropServices;
 

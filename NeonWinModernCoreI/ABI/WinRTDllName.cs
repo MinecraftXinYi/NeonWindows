@@ -10,6 +10,11 @@ internal static class WinRTDllName
         WindowsUICoreTextInput = "Windows.UI.Core.TextInput.dll";
 
     internal const string
-        TWinApiAppCore = "twinapi.appcore.dll",
+        WindowsUIXaml = "Windows.UI.Xaml.dll";
+
+    internal const string
+        TWinApiAppCore = "twinapi.appcore.dll";
+
+    internal const string
         ThreadPoolWinRT = "threadpoolwinrt.dll";
 }

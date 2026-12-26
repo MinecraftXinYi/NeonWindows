@@ -1,4 +1,4 @@
-﻿namespace NeonWindows.ABI.UI.UxTheme;
+﻿namespace NeonWindows.ABI.UI.Immersive;
 
 public enum PreferredAppMode
 {

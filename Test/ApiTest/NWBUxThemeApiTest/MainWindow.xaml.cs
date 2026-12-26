@@ -5,7 +5,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
-using NeonWindows.ABI.UI.UxTheme;
+using NeonWindows.ABI.UI.Immersive;
 using NeonWindows.UI.Immersive;
 using System;
 using System.Collections.Generic;

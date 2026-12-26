@@ -1,1 +1,1 @@
-﻿HMODULE
+﻿HWND
