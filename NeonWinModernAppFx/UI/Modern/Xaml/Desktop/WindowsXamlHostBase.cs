@@ -1,5 +1,6 @@
 ﻿using NeonWindows.ABI.UI.Messaging;
 using NeonWindows.ABI.UI.Windowing;
+using NeonWindows.ApplicationModel;
 using NeonWindows.UI.Messaging;
 using NeonWindows.UI.Modern.Core;
 using NeonWindows.UI.Modern.Desktop.Core;
@@ -159,7 +160,7 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
                     {
                         IWin32Window win32CoreWindow = new Win32Window(coreWindow.GetWindowHandle());
                         Rectangle coreWindowRect = win32CoreWindow.GetRectangle();
-                        win32CoreWindow.SendMessage(Messages.WM_SIZE, Messages.SIZE_RESTORED, (nint)IntDataHelper.MakeLong((ushort)coreWindowRect.Width, (ushort)coreWindowRect.Height));
+                        win32CoreWindow.SendMessage(Messages.WM_SIZE, Messages.SIZE_RESTORED, (nint)WindowMacros.MakeLong((ushort)coreWindowRect.Width, (ushort)coreWindowRect.Height));
                     }
                 }
                 break;

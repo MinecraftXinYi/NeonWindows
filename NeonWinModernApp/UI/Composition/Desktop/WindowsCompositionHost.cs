@@ -1,4 +1,5 @@
-﻿using NeonWindows.System;
+﻿using NeonWindows.ApplicationModel;
+using NeonWindows.System;
 using NeonWindows.UI.Modern.Desktop.Core;
 using System.Drawing;
 using System.Windows.Forms;

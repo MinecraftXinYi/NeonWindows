@@ -1,4 +1,5 @@
 ﻿using NeonWindows.ABI.UI.Windowing;
+using NeonWindows.ApplicationModel;
 using NeonWindows.UI.Scaling;
 using System.Drawing;
 using System.Windows.Forms;
