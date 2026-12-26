@@ -4,6 +4,9 @@ using Windows.Win32.Foundation;
 
 namespace NeonWindows.UI.Windowing;
 
+/// <summary>
+/// 提供对 Win32 窗口句柄的低级封装。
+/// </summary>
 public readonly struct Win32Window : IWin32Window, IEquatable<Win32Window>
 {
     internal readonly HWND _handle;
