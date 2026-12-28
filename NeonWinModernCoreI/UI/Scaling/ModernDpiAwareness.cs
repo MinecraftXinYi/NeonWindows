@@ -13,12 +13,12 @@ public static class ModernDpiAwareness
     public static bool SetProcessPerMonitorDpiAware(out bool isPerMonitorV2)
     {
         isPerMonitorV2 = false;
-        if (AppDpiAwareness2.SetCurrentProcessDpiAwarenessModeEx(DpiAwarenessMode.PerMonitorV2, true))
+        if (AppDpiAwareness2.SetCurrentProcessDpiAwarenessModeEx(DpiAwarenessMode.PerMonitorV2, 1))
         {
             isPerMonitorV2 = true;
             return true;
         }
-        return AppDpiAwareness2.SetCurrentProcessDpiAwarenessModeEx(DpiAwarenessMode.PerMonitor, true);
+        return AppDpiAwareness2.SetCurrentProcessDpiAwarenessModeEx(DpiAwarenessMode.PerMonitor, 1);
     }
 
     /// <summary>

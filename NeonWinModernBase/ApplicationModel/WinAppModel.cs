@@ -68,7 +68,7 @@ public unsafe static class WinAppModel
     }
 
     /// <summary>
-    /// 检测指定令牌包含的 Windows 应用模型信息 (仅在 OneCoreUAP 平台上可用) 。
+    /// 检索指定令牌包含的 Windows 应用模型信息 (仅在 OneCoreUAP 平台上可用) 。
     /// </summary>
     /// <param name="hToken">目标令牌句柄。</param>
     /// <param name="isAppX">指示目标应用模型是否为 AppX 。</param>

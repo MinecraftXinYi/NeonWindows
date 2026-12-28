@@ -20,13 +20,13 @@ Console.WriteLine("Trying to set CurrentProcessDpiAwarenessMode to PerMonitorV2.
 Console.WriteLine(AppDpiAwareness.SetCurrentProcessDpiAwarenessMode(DpiAwarenessMode.PerMonitorV2));
 Console.ReadKey();
 Console.WriteLine("Trying to set CurrentProcessDpiAwarenessMode to PerMonitorV2...x2");
-Console.WriteLine(AppDpiAwareness2.SetCurrentProcessDpiAwarenessModeEx(DpiAwarenessMode.PerMonitorV2, true, false));
+Console.WriteLine(AppDpiAwareness2.SetCurrentProcessDpiAwarenessModeEx(DpiAwarenessMode.PerMonitorV2, 1));
 Console.WriteLine($"CurrentProcessDpiAwarenessMode: {AppDpiAwareness.CurrentProcessDpiAwarenessMode}");
 Console.ReadKey();
 Console.WriteLine($"CurrentThreadDpiAwarenessMode: {AppDpiAwareness2.CurrentThreadDpiAwarenessMode}");
 Console.ReadKey();
-Console.WriteLine("Setting CurrentThreadDpiAwarenessMode to PerMonitorV2...");
-Console.WriteLine(AppDpiAwareness2.SetCurrentThreadDpiAwarenessMode(DpiAwarenessMode.PerMonitorV2));
+Console.WriteLine("Setting CurrentThreadDpiAwarenessMode to PerMonitor...");
+Console.WriteLine(AppDpiAwareness2.SetCurrentThreadDpiAwarenessMode(DpiAwarenessMode.PerMonitor));
 Console.WriteLine($"CurrentThreadDpiAwarenessMode: {AppDpiAwareness2.CurrentThreadDpiAwarenessMode}");
 Console.ReadKey();
 Console.WriteLine($"SystemScaleFactor: {ScaleInfo.DpiToScaleFactor(ScaleInfo.SystemDpi)}");

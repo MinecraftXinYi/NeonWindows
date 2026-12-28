@@ -52,8 +52,8 @@ public static class Win32WindowExtensions
     /// <returns>一个 <see cref="Rectangle"/> 结构，该结构接收窗口左上角和右下角的屏幕坐标。</returns>
     public static Rectangle GetRectangle(this IWin32Window window)
     {
-        PInvoke.GetWindowRect(new(window.Handle), out RECT lpRect);
-        return lpRect;
+        PInvoke.GetWindowRect(new(window.Handle), out RECT rect);
+        return rect;
     }
 
     /// <summary>
@@ -63,8 +63,8 @@ public static class Win32WindowExtensions
     /// <returns>接收客户端区域大小的 <see cref="Size"/> 结构。</returns>
     public static Size GetClientSize(this IWin32Window window)
     {
-        PInvoke.GetClientRect(new(window.Handle), out RECT lpRect);
-        return lpRect.Size;
+        PInvoke.GetClientRect(new(window.Handle), out RECT rect);
+        return rect.Size;
     }
 
     /// <summary>
