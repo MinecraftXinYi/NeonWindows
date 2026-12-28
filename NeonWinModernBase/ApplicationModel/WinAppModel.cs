@@ -1,4 +1,5 @@
 ﻿using NeonWindows.ABI.ApplicationModel;
+using NeonWindows.ABI.System;
 using System;
 
 namespace NeonWindows.ApplicationModel;
@@ -19,16 +20,33 @@ public unsafe static class WinAppModel
     {
         isAppX = false;
         isUWP = false;
-        PROCESS_UICONTEXT_INFORMATION uiContextInfo;
         try
         {
-            if (WinUserProcessUIContextApi.NtUserGetProcessUIContextInformation(hProcess, &uiContextInfo) == 0) return false;
+            PROCESS_UICONTEXT_INFORMATION uiContextInfo;
+            try
+            {
+                if (WinUserProcessUIContextApi.NtUserGetProcessUIContextInformation(hProcess, &uiContextInfo) == 0) return false;
+            }
+            catch (TypeLoadException)
+            {
+                if (!WinUserProcessUIContextApi.GetProcessUIContextInformation(hProcess, &uiContextInfo)) return false;
+            }
+            isUWP = uiContextInfo.ProcessUIContext == PROCESS_UICONTEXT.PROCESS_UICONTEXT_IMMERSIVE;
         }
         catch (TypeLoadException)
         {
             try
             {
-                if (!WinUserProcessUIContextApi.GetProcessUIContextInformation(hProcess, &uiContextInfo)) return false;
+                if (!ProcessThreadsApi.OpenProcessToken(hProcess, TOKEN_ACCESS_MASK.TOKEN_READ, out nint token)) return false;
+                try
+                {
+                    if (AppModelApi2.AppPolicyGetWindowingModel(token, out AppPolicyWindowingModel windowingModel) != 0) return false;
+                    isUWP = windowingModel == AppPolicyWindowingModel.Universal;
+                }
+                finally
+                {
+                    HandleApi.CloseHandle(token);
+                }
             }
             catch (TypeLoadException)
             {
@@ -45,7 +63,7 @@ public unsafe static class WinAppModel
         {
             return false;
         }
-        if (isAppX) isUWP = uiContextInfo.ProcessUIContext == PROCESS_UICONTEXT.PROCESS_UICONTEXT_IMMERSIVE;
+        if (!isAppX) isUWP = false;
         return true;
     }
 

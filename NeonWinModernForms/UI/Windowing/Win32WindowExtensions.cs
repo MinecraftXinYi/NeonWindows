@@ -28,13 +28,13 @@ public static class Win32WindowExtensions
         => PInvoke.SetWindowLong(new(window.Handle), (WINDOW_LONG_PTR_INDEX)index, newLong);
 
     /// <summary>
-    /// 检查指定窗口是否为另一指定窗口的父窗口。
+    /// 检查指定窗口是否为另一指定窗口的子窗口。
     /// </summary>
     /// <param name="window">待确定的子窗口。</param>
     /// <param name="parent">待确定的父窗口。</param>
-    /// <returns>指示指定窗口是否为另一指定窗口的父窗口。</returns>
-    public static bool IsParent(this IWin32Window window, IWin32Window parent)
-        => PInvoke.GetParent(new(window.Handle)) == parent.Handle;
+    /// <returns>指示指定窗口是否为另一指定窗口的子窗口。</returns>
+    public static bool IsChild(this IWin32Window window, IWin32Window parent)
+        => PInvoke.IsChild(new(parent.Handle), new(window.Handle));
 
     /// <summary>
     /// 更改指定子窗口的父窗口。

@@ -1,6 +1,7 @@
 ﻿using NeonWindows.ABI.UI.Messaging;
 using NeonWindows.ABI.UI.Windowing;
 using NeonWindows.ApplicationModel;
+using NeonWindows.UI.Input;
 using NeonWindows.UI.Messaging;
 using NeonWindows.UI.Modern.Core;
 using NeonWindows.UI.Modern.Desktop.Core;
@@ -117,7 +118,7 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
     /// <summary>
     /// Sets up the Win32 window object associated with this UWP XAML Island instance.
     /// </summary>
-    /// <returns>If the function succeeds, the return value is <see cref="true"/>.</returns>
+    /// <returns>If the function succeeds, the return value is true.</returns>
     protected bool InitializeXamlSourceWin32Window()
     {
         if (windowXamlSource is null) return false;
@@ -132,7 +133,7 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
 
     /// <summary>
     /// In order to handle keyboard accelerators and TAB input, we must give a chance to <seealso cref="DesktopWindowXamlSource"/>
-    /// to handle the <paramref name="msg"/> using <seealso cref="IDesktopWindowXamlSourceNative2.PreTranslateMessage(ref Message)"/>
+    /// to handle the <paramref name="msg"/> using IDesktopWindowXamlSourceNative2.PreTranslateMessage(Message)
     /// </summary>
     /// <param name="msg">The current incomming message in the queue</param>
     /// <returns>True if <seealso cref="windowXamlSource"/> was able to handle the <paramref name="msg"/></returns>
@@ -160,7 +161,7 @@ public unsafe abstract class WindowsXamlHostBase : CoreUIHostControl
                     {
                         IWin32Window win32CoreWindow = new Win32Window(coreWindow.GetWindowHandle());
                         Rectangle coreWindowRect = win32CoreWindow.GetRectangle();
-                        win32CoreWindow.SendMessage(Messages.WM_SIZE, Messages.SIZE_RESTORED, (nint)WindowMacros.MakeLong((ushort)coreWindowRect.Width, (ushort)coreWindowRect.Height));
+                        win32CoreWindow.SendMessage(Messages.WM_SIZE, Messages.SIZE_RESTORED, WindowMacros.MakeLParam((ushort)coreWindowRect.Width, (ushort)coreWindowRect.Height));
                     }
                 }
                 break;

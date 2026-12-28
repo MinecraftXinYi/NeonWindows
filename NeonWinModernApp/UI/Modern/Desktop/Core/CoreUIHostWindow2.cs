@@ -97,7 +97,7 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
     /// <summary>
     /// Sets up the Win32 window object associated with this CoreWindow instance.
     /// </summary>
-    /// <returns>If the function succeeds, the return value is <see cref="true"/>.</returns>
+    /// <returns>If the function succeeds, the return value is true.</returns>
     protected bool InitializeWin32CoreWindow()
     {
         if (CoreWindow is null) return false;
@@ -118,7 +118,7 @@ public abstract class CoreUIHostWindow2 : CoreUIHostWindow
     {
         if (Win32CoreWindow is null) return;
         if (initialize) Win32CoreWindow.SetAsClientOnlyChildWindow();
-        if (!Win32CoreWindow.IsParent(this)) Win32CoreWindow.SetParent(this);
+        if (!Win32CoreWindow.IsChild(this)) Win32CoreWindow.SetParent(this);
     }
 
     /// <summary>

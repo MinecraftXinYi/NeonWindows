@@ -20,7 +20,7 @@ public unsafe static class WinUserProcessUIContextApi
     /// <param name="ProcessHandle">A handle to the target process.</param>
     /// <param name="UIContext">Pointer to a <see cref="PROCESS_UICONTEXT_INFORMATION"/> structure receiving the UI context information.</param>
     /// <returns>TRUE if successful, FALSE otherwise.</returns>
-    [DllImport(Win32DllName.User32, ExactSpelling = true, SetLastError = true)]
+    [DllImport(Win32DllName.User32, EntryPoint = "#2521", ExactSpelling = true, SetLastError = true)]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool GetProcessUIContextInformation(nint ProcessHandle, PROCESS_UICONTEXT_INFORMATION* UIContext);

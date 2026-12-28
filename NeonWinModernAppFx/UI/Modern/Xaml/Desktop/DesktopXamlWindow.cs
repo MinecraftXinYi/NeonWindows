@@ -63,6 +63,9 @@ public class DesktopXamlWindow : CoreUIHostWindow2
         SetAsCurrentWindowInstance();
     }
 
+    /// <summary>
+    /// Sets up the internal <seealso cref="WindowsXamlHost"/> control.
+    /// </summary>
     protected void SetXamlHostControl()
     {
         if (!Controls.Contains(windowsXamlHost)) Controls.Add(windowsXamlHost);
@@ -79,6 +82,6 @@ public class DesktopXamlWindow : CoreUIHostWindow2
     protected override void AsyncCoreWindowSize()
     {
         Size clientSize = ClientSize;
-        Win32CoreWindow?.SendMessage(Messages.WM_SIZE, Messages.SIZE_RESTORED, (nint)WindowMacros.MakeLong((ushort)clientSize.Width, (ushort)clientSize.Height));
+        Win32CoreWindow?.SendMessage(Messages.WM_SIZE, Messages.SIZE_RESTORED, WindowMacros.MakeLParam((ushort)clientSize.Width, (ushort)clientSize.Height));
     }
 }

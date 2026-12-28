@@ -11,6 +11,12 @@ public readonly struct Win32Window : IWin32Window, IEquatable<Win32Window>
 {
     internal readonly HWND _handle;
 
+    internal Win32Window(HWND hWnd) => _handle = hWnd;
+
+    /// <summary>
+    /// 用句柄值初始化一个 <see cref="Win32Window"/> 实例。
+    /// </summary>
+    /// <param name="hWnd">窗口句柄值。</param>
     public Win32Window(nint hWnd) => _handle = new(hWnd);
 
     public Win32Window() => _handle = new();

@@ -52,7 +52,15 @@ public unsafe static class CurrentWinAppModel
             }
             catch (TypeLoadException)
             {
-                return true;
+                try
+                {
+                    AppModelApi2.AppPolicyGetWindowingModel(ProcessThreadsApi.GetCurrentProcessToken(), out AppPolicyWindowingModel windowingModel);
+                    return windowingModel == AppPolicyWindowingModel.Universal;
+                }
+                catch (TypeLoadException)
+                {
+                    return true;
+                }
             }
         }
     }
