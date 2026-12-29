@@ -4,9 +4,12 @@ namespace NeonWindows.ABI.UI.Modern.Core;
 
 public unsafe static class MarshalTextInputConsumer
 {
-    public static nint ToUnmanaged(this ITextInputConsumer managed)
+    private static nint GetUnmanagedInternal(ITextInputConsumer managed)
         => (nint)ComInterfaceMarshaller<ITextInputConsumer>.ConvertToUnmanaged(managed);
 
+    public static nint ConvertToUnmanaged(this ITextInputConsumer managed)
+        => GetUnmanagedInternal(managed);
+
     public static void CopyUnmanaged(this ITextInputConsumer managed, nint dest)
-        => *(void**)dest = ComInterfaceMarshaller<ITextInputConsumer>.ConvertToUnmanaged(managed);
+        => *(nint*)dest = GetUnmanagedInternal(managed);
 }
