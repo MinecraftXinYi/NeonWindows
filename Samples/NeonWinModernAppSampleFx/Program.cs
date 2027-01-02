@@ -2,7 +2,6 @@
 using NeonWindows.UI.Modern.Desktop;
 using NeonWindows.UI.Scaling;
 using System;
-using Windows.UI.Core;
 using Windows.UI.Xaml;
 
 namespace NeonWinModernAppSampleFx;
@@ -20,6 +19,6 @@ public static class Program
         Window.Current.Content = new MainPage();
         window.Show();
         frameworkView.Run();
-        app.Close();
+        app.Exit();
     }
 }

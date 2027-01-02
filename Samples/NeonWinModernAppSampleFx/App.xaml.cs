@@ -8,9 +8,4 @@ sealed partial class App : Application
     {
         this.InitializeComponent();
     }
-
-    public void Close()
-    {
-        this.Exit();
-    }
 }

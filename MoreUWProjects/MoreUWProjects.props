@@ -1,0 +1,33 @@
+<Project>
+	<PropertyGroup>
+		<!-- Remove Microsoft.UI.Xaml.Markup -->
+		<EnableTypeInfoReflection>false</EnableTypeInfoReflection>
+		<!-- Disable WPF XAML Compiler Toolchain -->
+		<ImportFrameworkWinFXTargets>false</ImportFrameworkWinFXTargets>
+		<!-- Disable Microsoft.NET.Sdk.WindowsDesktop Toolchain -->
+		<ImportWindowsDesktopTargets>false</ImportWindowsDesktopTargets>
+		<!-- Allow importing Assemblies by UseWindowsForms and UseWPF -->
+		<_EnableWindowsDesktopNETFrameworkImplicitReference>true</_EnableWindowsDesktopNETFrameworkImplicitReference>
+		<!-- Generate Default XAML Items for .Net SDK Style Project -->
+		<_EnableWindowsDesktopGlobbing>true</_EnableWindowsDesktopGlobbing>
+		<!-- Set the XAML runtime setting to UAP to workaround -->
+		<DefaultXamlRuntime>UAP</DefaultXamlRuntime>
+	</PropertyGroup>
+	<!-- Enable XAML Compiler -->
+	<PropertyGroup>
+		<SDKIdentifier>Windows</SDKIdentifier>
+		<SDKVersion>10.0</SDKVersion>
+		<VCInstallDir>Empty</VCInstallDir>
+	</PropertyGroup>
+	<PropertyGroup>
+		<!-- Some properties and targets must be import after CommonTargets -->
+		<CustomAfterMicrosoftCommonTargets>
+			$(CustomAfterMicrosoftCommonTargets);
+			$(MSBuildThisFileDirectory)\MoreUWProjects.AfterImport.targets;
+		</CustomAfterMicrosoftCommonTargets>
+	</PropertyGroup>
+	<ItemGroup>
+		<!-- Enable Windows.UI.Xaml XAML templates for .NET Framework -->
+		<ProjectCapability Include="Uwp" />
+	</ItemGroup>
+</Project>

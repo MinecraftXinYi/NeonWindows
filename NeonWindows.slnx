@@ -98,6 +98,7 @@
     </Project>
     <Project Path="Test/LabTest/WinFormsPreMsgTest/WinFormsPreMsgTest.csproj" Id="a4553f43-822b-42fe-a645-728881cf5740" />
   </Folder>
+  <Project Path="MoreUWProjects/MoreUWProjects.csproj" Id="c485546e-5681-48c6-a918-6ce3a4915ecc" />
   <Project Path="NeonWinComModel/NeonWinComModel.csproj" />
   <Project Path="NeonWinModernApp/NeonWinModernApp.csproj" />
   <Project Path="NeonWinModernAppFx/NeonWinModernAppFx.csproj" />

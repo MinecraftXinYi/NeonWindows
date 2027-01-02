@@ -1,0 +1,7 @@
+<Project>
+	<Target Name="CheckNetSdkEnvironment" BeforeTargets="BeforeBuild">
+		<Error
+			Text="Must use .NET SDK."
+			Condition="'$(UsingMicrosoftNETSdk)' != 'true'" />
+	</Target>
+</Project>

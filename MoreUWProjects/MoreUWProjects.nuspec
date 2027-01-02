@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+	<metadata>
+		<id>MoreUWProjects</id>
+		<version>0.1.0</version>
+		<description>MoreUWProjects</description>
+		<authors>MinecraftXinYi</authors>
+		<dependencies>
+			<dependency id="Microsoft.Windows.SDK.Contracts" version="10.0.18362.2005" />
+		</dependencies>
+	</metadata>
+	<files>
+		<file src="MoreUWProjects.props" target="build" />
+		<file src="MoreUWProjects.targets" target="build" />
+		<file src="MoreUWProjects.AfterImport.targets" target="build" />
+		<file src="Microsoft.WinUI.NET.Markup.Compiler.targets" target="build" />
+		<file src="MrtCore.PriGen.targets" target="build" />
+	</files>
+</package>

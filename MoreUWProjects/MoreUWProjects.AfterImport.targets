@@ -1,0 +1,19 @@
+<Project>
+	<!-- Ensure Windows SDK and enable XAML Compiler -->
+	<PropertyGroup>
+		<WindowsSdkPath Condition="'$(WindowsSdkPath)' == ''">$([MSBuild]::GetRegistryValueFromView('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Kits\Installed Roots', 'KitsRoot10', null, RegistryView.Registry32, RegistryView.Default))</WindowsSdkPath>
+		<WindowsKitsXamlCompilerTargetsPath>$(WindowsSdkPath)bin\$(TargetPlatformVersion)\XamlCompiler\Microsoft.Windows.UI.Xaml.Common.targets</WindowsKitsXamlCompilerTargetsPath>
+	</PropertyGroup>
+	<!-- Must install Windows SDK -->
+	<Target Name="CheckXamlCompiler" BeforeTargets="BeforeBuild">
+		<Error
+			Text="Can't find Windows.UI.Xaml Compiler, please install Microsoft.Windows.SDK.CPP in NuGet Package Manager."
+			Condition="!Exists($(WindowsKitsXamlCompilerTargetsPath))" />
+	</Target>
+	<Import Project="$(WindowsKitsXamlCompilerTargetsPath)" />
+	<Import Condition="'$(OutputType)' == 'Library'" Project="$(MSBuildThisFileDirectory)\Microsoft.WinUI.NET.Markup.Compiler.targets" />
+	<PropertyGroup>
+		<ProjectPriFileName Condition="'$(ProjectPriFileName)' == ''">resources.pri</ProjectPriFileName>
+	</PropertyGroup>
+	<Import Project="$(MSBuildThisFileDirectory)\MrtCore.PriGen.targets"/>
+</Project>
